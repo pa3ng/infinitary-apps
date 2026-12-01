@@ -205,28 +205,24 @@ test("a refused Settings save keeps what is saved, says why, and saves when trie
   window.addEventListener("unhandledrejection", (event) => unhandled.push(String(event.reason)));
   await openSize();
   await openWindow(bridge);
+  await openSettings();
+  await expect.poll(() => checked("your-panels")).toBe("true");
+  refuse.refuseNext("inf:settings:panels:set", REFUSAL, true);
+  await userEvent.click(switchOf("your-panels") as HTMLElement);
+  await expect.poll(() => switchOf("your-panels")?.disabled).toBe(true);
+  refuse.release();
+  await expectRefusal(() => alertOf("your-panels"));
+  expect(checked("your-panels")).toBe("true");
+  expect(bridge.requests("inf:settings:panels:set")).toEqual([[false]]);
+  await userEvent.click(switchOf("your-panels") as HTMLElement);
+  await expect.poll(() => checked("your-panels")).toBe("false");
+  await expect.poll(() => alertOf("your-panels")).toBeNull();
+  expect(bridge.requests("inf:settings:panels:set")).toEqual([[false], [false]]);
 
-  // Section: panels refusals keep the saved switch and say why.
-  {
-    await openSettings();
-    await expect.poll(() => checked("your-panels")).toBe("true");
-    refuse.refuseNext("inf:settings:panels:set", REFUSAL, true);
-    await userEvent.click(switchOf("your-panels") as HTMLElement);
-    await expect.poll(() => switchOf("your-panels")?.disabled).toBe(true);
-    refuse.release();
-    await expectRefusal(() => alertOf("your-panels"));
-    expect(checked("your-panels")).toBe("true");
-    expect(bridge.requests("inf:settings:panels:set")).toEqual([[false]]);
-    await userEvent.click(switchOf("your-panels") as HTMLElement);
-    await expect.poll(() => checked("your-panels")).toBe("false");
-    await expect.poll(() => alertOf("your-panels")).toBeNull();
-    expect(bridge.requests("inf:settings:panels:set")).toEqual([[false], [false]]);
-
-    await closeSettings();
-    await openSettings();
-    await expect.poll(() => checked("your-panels")).toBe("false");
-    await closeSettings();
-  }
+  await closeSettings();
+  await openSettings();
+  await expect.poll(() => checked("your-panels")).toBe("false");
+  await closeSettings();
 
   // Section: Firstmate model and account edit refusals keep what is saved and say why.
   {

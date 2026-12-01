@@ -27,6 +27,7 @@ import { type AuthPromptView, providerServesRole } from "@shared/providers";
 import { releaseNoteToShow } from "@shared/releaseTracking";
 import type { RemoteLoginRefusedAnswer } from "@shared/remoteLogin";
 import { opensPullRequest, repoRemovalRefusal } from "@shared/repos";
+import { INERT_SHARING_PREVIEW, INERT_SHARING_VIEW } from "@shared/sharing";
 import { resolveWorkComputer } from "@shared/workComputer";
 import { WORK_SETUP_ONLY } from "@shared/workSetup";
 import { asAView, askedFromAView } from "./askedFromAView";
@@ -67,7 +68,6 @@ import {
   readAppPanelFiles,
   readPanelLibrary,
 } from "./personal/panelLibrary";
-import { INERT_SHARING_PREVIEW, INERT_SHARING_VIEW } from "@shared/sharing";
 import { answerPhoneAsk, isPhoneAsk, phoneOnly } from "./phoneAsks";
 import type { CustomApiFileSource } from "./pi/customApiFileSource";
 import type { AuthInteractionBridge } from "./pi/piAuth";

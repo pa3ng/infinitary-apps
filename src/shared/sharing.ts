@@ -20,7 +20,9 @@ export const phoneDiagnosticSchema = z.strictObject({
     "ios_card_answered",
   ]),
   data: z.strictObject({ device: z.enum(["iphone", "ipad"]) }),
-  version: z.string().regex(/^\d{1,6}\.\d{1,6}\.\d{1,6}(?:-[0-9A-Za-z.-]{1,40})?(?:\+[0-9A-Za-z.-]{1,40})?$/),
+  version: z
+    .string()
+    .regex(/^\d{1,6}\.\d{1,6}\.\d{1,6}(?:-[0-9A-Za-z.-]{1,40})?(?:\+[0-9A-Za-z.-]{1,40})?$/),
   at: z.number().int().nonnegative(),
 });
 

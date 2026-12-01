@@ -10,9 +10,7 @@ import {
 import { describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { thisDeviceSystem } from "../platform";
-import { type LinuxInstallPlan, PACKAGE_TYPE_FILE } from "./linuxInstall";
-import type { MacUpdateDriver } from "./macUpdates";
-import { BUILDS_URL } from "./releaseBuilds";
+import type { LinuxInstallPlan } from "./linuxInstall";
 import { publicBuildsUrl } from "./releaseSource";
 import {
   buildDownloadUrl,
