@@ -880,7 +880,6 @@ export const RAW_WORDS_LEDGER: Readonly<Record<string, number>> = {
   "src/core/tasks/taskWaits.ts": 10,
   "src/core/tasks/timelineCompaction.ts": 1,
   "src/core/telemetry.ts": 14,
-  "src/core/update/activeMark.ts": 1,
   "src/core/update/linuxInstall.ts": 16,
   "src/core/update/macUpdates.ts": 4,
   "src/core/update/tapPublication.ts": 90,

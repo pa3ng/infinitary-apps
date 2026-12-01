@@ -6,7 +6,6 @@ import { UPDATE_LATER, UPDATE_NOTICES, UPDATE_PROBLEMS } from "@shared/updateWor
 import type { HostAppInfo } from "../host";
 import { hostEnv } from "../hostEnv";
 import { thisDeviceSystem } from "../platform";
-import { ACTIVE_MARK_HEADER, type ActiveMarks, createActiveMarks } from "./activeMark";
 import { DEV_STARTER_SETTING, readStarterSession } from "./devStarter";
 import {
   createLinuxInstaller,
@@ -176,11 +175,6 @@ export type CreateUpdateCheckerOptions = {
   windowsHandOverProblem?: string;
   /** Saves the crew's work before an installed build replaces this copy. */
   saving?: UpdateSaving;
-  /**
-   * The daily and monthly mark a Linux installation's read of the builds
-   * file carries (`src/core/update/activeMark.ts`); absent, none.
-   */
-  activeMarks?: ActiveMarks;
 };
 
 type Offer = { version: string; url: string | null; download?: BuildDownload | null };
@@ -296,17 +290,13 @@ export function createUpdateChecker(options: CreateUpdateCheckerOptions): Update
   ): Promise<Offer | null> {
     let response: Response;
     let fromTap = false;
-    // The mark goes to the download server's builds file alone, never to the tap's fallback.
-    const mark = options.activeMarks?.next();
     try {
       response = await fetchImpl(buildsUrl, {
         headers: {
           Accept: "application/json",
           ...REQUEST_HEADERS,
-          ...(mark ? { [ACTIVE_MARK_HEADER]: mark.value } : {}),
         },
       });
-      if (response.ok) mark?.answered();
     } catch (error) {
       // INF-1613: before the bucket/domain exists, newly released Linux copies still read the tap.
       if (options.buildsUrl) throw error;
@@ -679,8 +669,6 @@ export function createInstalledUpdateChecker(
       releasesUrl: releaseSource.releasesUrl,
       openExternal: options.openExternal,
       saving,
-      // An installed copy marks its feed reads; a development or source run sends nothing new.
-      ...(app.packaged ? { activeMarks: createActiveMarks(app.userDataDir) } : {}),
     });
   }
   // An installed Linux app knows which package it came from; a run from
@@ -742,7 +730,6 @@ export function createInstalledUpdateChecker(
     ...(windows ? { windows } : {}),
     ...(windowsHandOver ? { windowsHandOverProblem: windowsHandOverProblem(windowsHandOver) } : {}),
     ...(overrides.buildsUrl ? { buildsUrl: overrides.buildsUrl } : {}),
-    ...(linux && app.packaged ? { activeMarks: createActiveMarks(app.userDataDir) } : {}),
     ...(linux && options.relaunch
       ? {
           installLinux: createLinuxInstaller({

@@ -50,9 +50,6 @@ The host enables native replacement only for an installed release Mac, not a dev
   The adapter puts every copy in every release, since the library's staged-rollout check would otherwise mint that ID for a feed naming a `stagingPercentage`, which our feeds never name.
   It removes a `.updaterId` an earlier version left, from the folder the library used.
   `src/main/host/macUpdateFeed.test.ts` reads a feed through the adapter and the patched library and holds all three.
-- **The active mark.**
-  An installed copy's first answered feed read of each Pacific day carries `Infinitary-Active: day`, or `day, month` on the first of a Pacific month, so copies in use can be counted with no ID (`docs/sharing.md`, "The update check's active mark").
-  The adapter sets it on the library's request headers for that check alone and clears them, so a download never carries it.
 - **Consent before replacement.**
   Checking never downloads; Update and restart (Install on Linux, and Try again after an install that can pass) first reads the release source, so it installs the newest version on the channel, falling back to the version already offered when that read fails; a staged update reads nothing.
   An app following the version of the computer it controls is the one exception: its offer is that exact version, read from its own manifest whatever the channel, and its install refuses any other (`docs/view.md`, "Following the home's version").
