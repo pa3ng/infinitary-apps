@@ -5,7 +5,7 @@ import type { CoreActor } from "./dispatcher";
 
 /**
  * A paired phone's own word, which only that phone hands, named by the
- * connection: the usage events an older phone still hands over, which are
+ * connection: the usage events a phone may still hand over, which are
  * dropped, and where its cards are pushed (docs/phone-push.md). The computer's window,
  * the local door and a Mac are refused.
  */

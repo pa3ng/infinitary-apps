@@ -24,7 +24,7 @@ import type { TaskService } from "../tasks/taskService";
 import type { RepoRegistry } from "../workspace/repoRegistry";
 import type { RunningComputerVersion } from "./computerFacts";
 import type { CrewSupervisor } from "./crewSupervisor";
-import type { TurnFailureReason, TurnTrigger } from "./firstmateTurn";
+import type { TurnTrigger } from "./firstmateTurn";
 import type { Flagship } from "./flagship";
 import type { LocalOrchestratorSeat } from "./localOrchestrator";
 
@@ -239,8 +239,8 @@ export type FirstmateAgentOptions = {
    */
   seats?: SessionFactories;
   /**
-   * A turn settled: who it answered and, when it failed, the coarse kind
-   * of failure; nothing of the turn's content is passed.
+   * A turn settled: who it answered and whether it failed; nothing of the
+   * turn's content is passed.
    */
   onTurnSettled?: (outcome: FirstmateTurnOutcome) => void;
   /**
@@ -253,7 +253,7 @@ export type FirstmateAgentOptions = {
 
 export type FirstmateTurnOutcome =
   | { trigger: TurnTrigger; failed: false }
-  | { trigger: TurnTrigger; failed: true; reason: TurnFailureReason };
+  | { trigger: TurnTrigger; failed: true };
 
 type PersonalizeOptions = Pick<
   PersonalizeDelegate,

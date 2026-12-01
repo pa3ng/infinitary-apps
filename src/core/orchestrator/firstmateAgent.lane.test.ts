@@ -416,13 +416,11 @@ describe("FirstmateAgent", () => {
         failures: failure === "thrown" ? 0 : 1,
       });
       expect(f.tasks.capture.listAsks()).toEqual([]);
-      expect(f.turns).toEqual([
-        { trigger: "operation", failed: true, reason: failure === "thrown" ? "error" : "provider" },
-      ]);
+      expect(f.turns).toEqual([{ trigger: "operation", failed: true }]);
     },
   );
 
-  it("tells its listener how each turn settled: who it answered and, failed, only the kind", async () => {
+  it("tells its listener how each turn settled: who it answered and whether it failed", async () => {
     const { agent, db, session, turns } = setup();
     await agent.converse("hello");
     session.emitTurnEnd("Hi.");
@@ -457,10 +455,10 @@ describe("FirstmateAgent", () => {
     expect(turns).toEqual([
       { trigger: "captain", failed: false },
       { trigger: "operation", failed: false },
-      { trigger: "captain", failed: true, reason: "sign_in" },
-      { trigger: "captain", failed: true, reason: "time_limit" },
-      { trigger: "captain", failed: true, reason: "provider" },
-      { trigger: "captain", failed: true, reason: "error" },
+      { trigger: "captain", failed: true },
+      { trigger: "captain", failed: true },
+      { trigger: "captain", failed: true },
+      { trigger: "captain", failed: true },
     ]);
     // The error text never reaches the listener.
     expect(JSON.stringify(turns)).not.toContain("secret-project");
@@ -470,7 +468,7 @@ describe("FirstmateAgent", () => {
     const { agent, turns } = setup({ failCreate: "No signed-in model" });
     await agent.converse("hello");
     await tick();
-    expect(turns).toEqual([{ trigger: "captain", failed: true, reason: "no_session" }]);
+    expect(turns).toEqual([{ trigger: "captain", failed: true }]);
   });
 
   it("raises a retryable error card when a turn fails", async () => {

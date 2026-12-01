@@ -57,13 +57,11 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | crew's browser | متصفح الطاقم | |
 | crewmate | فرد الطاقم | Plural "أفراد الطاقم"; masculine default. |
 | custom API | API مخصصة | A connection to a model server the person adds; "اتصال API مخصص" for the connection itself. |
-| decision records | سجلات القرارات | What Contribution sends; "redacted" is "منقّحة". |
 | decisions / decision model | القرارات / نموذج القرارات | |
 | Default | افتراضي | |
 | default (a card question's option a skip sends) | افتراضي | The pill on the option a skipped card question sends, and the footer count "· 2 افتراضيان". |
 | demo / its recording | عرض توضيحي / التسجيل | Never "فيديو". |
 | device | جهاز | Only for the Devices list ("الأجهزة"). |
-| Diagnostics / Contribution (Sharing) | التشخيص / المساهمة | The two Sharing switches. |
 | direction (a standing knowledge entry) | توجيه | Plural "توجيهات"; its kinds are "تعليمة" (instruction) and "نصيحة" (advice). |
 | discard | تجاهل | The word Arabic interfaces use for discarding changes; "تم التجاهل" for "Discarded". |
 | drop (a task) | إسقاط | "أُسقطت" for "Dropped". |

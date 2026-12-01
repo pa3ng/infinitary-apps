@@ -45,7 +45,6 @@ import {
   type FirstmateTurn,
   type TurnEnd,
   type TurnTrigger,
-  turnFailureReason,
 } from "./firstmateTurn";
 
 export type { FirstmateTurn } from "./firstmateTurn";
@@ -494,7 +493,7 @@ export class FirstmateAgent {
       const problem = `Your first mate has paused new work because standing directions could not be read. ${unavailable.reason}`;
       this.park(accepted);
       this.replyToLastMessage([ask.id], plainProblem(problem));
-      this.settleTurn({ trigger: "captain", failed: true, reason: "error" });
+      this.settleTurn({ trigger: "captain", failed: true });
       this.delivery.endTurn({ asks: [ask.id], held: true, unread: [] });
       return;
     }
@@ -518,7 +517,7 @@ export class FirstmateAgent {
       // same durable message once a session can start.
       this.park(accepted);
       this.replyToLastMessage([ask.id], plainProblem(this.seat.sessionFailure));
-      this.settleTurn({ trigger: "captain", failed: true, reason: "no_session" });
+      this.settleTurn({ trigger: "captain", failed: true });
       this.delivery.endTurn({ asks: [ask.id], held: true, unread: [] });
       return;
     }
@@ -1102,7 +1101,6 @@ export class FirstmateAgent {
       threw = true;
       const message = caught instanceof Error ? caught.message : String(caught);
       this.turn.error = message;
-      this.turn.failureKind ??= turnFailureReason(message, false);
       this.seat.noteRunaway(message);
       this.seat.raiseSessionFailureCard(message);
     } finally {
@@ -1267,15 +1265,7 @@ export class FirstmateAgent {
         text: "Your first mate reached the conversation limit and is continuing with recent context in a new conversation.",
       });
     }
-    this.settleTurn(
-      end.failure
-        ? {
-            trigger,
-            failed: true,
-            reason: end.failure.reason,
-          }
-        : { trigger, failed: false },
-    );
+    this.settleTurn(end.failure ? { trigger, failed: true } : { trigger, failed: false });
     this.running = false;
     const tookIn = this.redeliverUndeliveredSteers(session);
     if (recoverContext) this.seat.detach();
@@ -1724,7 +1714,6 @@ export class FirstmateAgent {
       };
       this.options.broadcastEvent(labeled);
       this.turn.error = labeled.error;
-      this.turn.failureKind ??= turnFailureReason(event.error, true);
       this.seat.noteRunaway(event.error);
       if (event.cutOff) this.turn.cutOff = event.cutOff;
       if (event.cutOff && this.seat.pausesOnCutOff()) {

@@ -1513,11 +1513,6 @@
     },
     {
       "from": "update",
-      "to": "orchestrator",
-      "why": "reads the Pacific day for the active mark"
-    },
-    {
-      "from": "update",
       "to": "workspace",
       "why": "runs git in a copy run from source"
     },

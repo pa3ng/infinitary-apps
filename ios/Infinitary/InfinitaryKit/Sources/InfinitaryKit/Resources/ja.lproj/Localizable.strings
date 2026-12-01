@@ -4761,10 +4761,6 @@
 "shellConversationYesterday" = "昨日";
 "shellConversationYouChose" = "「%1$@」を選択しました";
 "shellConversationYouReplied" = "「%1$@」と返信しました";
-"shellDiagnosticsOk" = "OK";
-"shellDiagnosticsRetry" = "選択を保存するには、もう一度「オフにする」か「OK」を押してください。";
-"shellDiagnosticsSaving" = "保存中...";
-"shellDiagnosticsTurnOff" = "オフにする";
 "shellGateBack" = "私の住む場所";
 "shellGateChoiceAnother" = "別のコンピューター";
 "shellGateChoiceAnotherSub" = "別のコンピューターで私を動かしてください。操作はここから行います。";

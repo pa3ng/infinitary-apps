@@ -4761,10 +4761,6 @@
 "shellConversationYesterday" = "Hier";
 "shellConversationYouChose" = "Vous avez choisi « %1$@ »";
 "shellConversationYouReplied" = "Vous avez répondu « %1$@ »";
-"shellDiagnosticsOk" = "OK";
-"shellDiagnosticsRetry" = "Appuyez de nouveau sur Désactiver ou OK pour enregistrer votre choix.";
-"shellDiagnosticsSaving" = "Enregistrement...";
-"shellDiagnosticsTurnOff" = "Désactiver";
 "shellGateBack" = "Où je vis";
 "shellGateChoiceAnother" = "Un autre ordinateur";
 "shellGateChoiceAnotherSub" = "Laissez-moi tourner sur un autre ordinateur. Vous me contrôlez d’ici.";

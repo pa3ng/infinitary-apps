@@ -1,8 +1,7 @@
 # What leaves the computer
 
 Nothing leaves this computer for the app's author about how the app is used or what it works on.
-This fork removed Diagnostics (anonymous usage events with a random install ID), the update check's `Infinitary-Active` mark and the dormant Contribution switch, along with the Settings → General → Sharing section, the first-launch notice and the payload viewer.
-No build-time analytics host is configured.
+The app has no usage events, no update-check mark and no Settings → General → Sharing section; no build-time analytics host is configured.
 
 `tests/author-hosts.test.ts` holds the line: it scans every source file under `src/` and the scripts and fails on a `getinfinitary.com` host that is not allowed below.
 

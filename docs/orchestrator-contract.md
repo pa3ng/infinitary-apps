@@ -60,7 +60,7 @@ A message typed on a paired view is a captain message (the captain's pick on FI3
 `direction` (INF-638, `judgment`) adds, revises and retires one of the captain's standing directions through `inf:knowledge:direction:set`, and lists them as its current value from `inf:knowledge:directions`.
 The captain's ruling made it the first mate's judgment rather than a tier of the captain's words: "why not just give first mate a tool to freely read and write standing directions, and then rely on the agent's judgment on when/how to do it?"
 A direction is a setting like the rest, not a second store of its own: each change leaves the same feed line and operation, and `record_knowledge` refuses one (`docs/knowledge.md`, "Directions are the first mate's to keep").
-Sharing switches and purge stay the captain's.
+Purge stays the captain's.
 Panels and plugins gain no change ability.
 `show-card` (`asked`) brings a card forward when the captain asks: `inf:cards:show` restores an open minimized card or shows a closed card read-only.
 The first mate reads its id from `tasks` by key; it has no action to minimize cards itself.
@@ -97,7 +97,6 @@ It takes an eligible account of the provider of the first mate's model and refus
 
 Each shared request's setting fields are claimed by action lines (`fields`), or named in `ACTION_FIELD_EXCEPTIONS`.
 Parity reads the request schema itself: adding a field to appearance, layout, presence, routing or decisions without a claim or named exception fails the check.
-Sharing's selector enum is checked per choice too.
 The decision format version and captain-only outbound consent are explicit exceptions.
 The first mate's shared-object boundary uses these same field claims to preserve every unrelated value; the one-panel limit remains separate, and a reset to defaults that keeps every panel's visibility and collapse is its one exception.
 The tool's own-words action list is derived from the catalog tiers, including guidance actions.
@@ -107,7 +106,7 @@ There is no pending inventory.
 Project configuration was an explicit exception until piece 4.
 Login/dock now use core dispatch with field-scoped permissions.
 Release-page opening records every successful request; signing out of a project host needs typed captain words, and reaches any host the app is signed in to, as Settings does.
-Sharing, its ask, purge, panels consent, recovery and ask-first merge remain captain-owned.
+Purge, panels consent, recovery and ask-first merge remain captain-owned.
 Hand-over actions offer a card opening the relevant Settings section, never submit credentials.
 Voice download runs through core dispatch over a host capability; model-file serving remains desktop-owned, and a host without that capability refuses the request.
 Existing task/card/panel-removal abilities remain their only execution paths.

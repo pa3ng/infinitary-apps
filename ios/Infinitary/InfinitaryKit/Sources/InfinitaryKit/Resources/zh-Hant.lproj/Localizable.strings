@@ -4761,10 +4761,6 @@
 "shellConversationYesterday" = "昨天";
 "shellConversationYouChose" = "你選擇了「%1$@」";
 "shellConversationYouReplied" = "你回覆了「%1$@」";
-"shellDiagnosticsOk" = "好";
-"shellDiagnosticsRetry" = "請再按一次「關閉」或「好」來儲存你的選擇。";
-"shellDiagnosticsSaving" = "儲存中…";
-"shellDiagnosticsTurnOff" = "關閉";
 "shellGateBack" = "我住在哪裡";
 "shellGateChoiceAnother" = "另一台電腦";
 "shellGateChoiceAnotherSub" = "讓我在另一台電腦上執行。你在這裡控制我。";

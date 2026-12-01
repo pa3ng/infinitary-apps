@@ -14,8 +14,7 @@ describe("the home's connection", () => {
 
     const health = await a.invoke("inf:app:healthcheck", []);
     expect(health.capabilities).toEqual(["connection"]);
-    // INF-2631: the captain, naming the view that asked, so a phone's own
-    // usage events go under that phone's install ID.
+    // INF-2631: the captain, naming the view that asked.
     expect(at.asked).toEqual([
       {
         channel: "inf:app:healthcheck",

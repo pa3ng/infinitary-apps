@@ -171,9 +171,8 @@ function packagedCopy(): void {
   vi.stubEnv("XDG_CACHE_HOME", join(home, ".cache"));
 }
 
-// INF-4948: Diagnostics' install ID is the one identifier that leaves for us
-// (docs/sharing.md). electron-updater sent its own per-install ID, kept in the
-// data folder, with every feed read, whatever the Diagnostics switch said.
+// INF-4948: electron-updater sends its own per-install ID, kept in the data
+// folder, with every feed read unless patched; no identifier leaves for the author.
 describe("the Mac update check's feed read", () => {
   it("sends no per-install identifier and keeps none in the data folder", async () => {
     const driver = createMacUpdateDriver(async () => {});

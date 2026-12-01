@@ -24,8 +24,7 @@ import { readMacInstallation } from "./macInstallation";
 
 /**
  * Where electron-updater keeps a random per-install ID, in the data folder, to place a copy in a
- * staged rollout. Unpatched, it also sends that ID with every feed read. The one identifier that
- * leaves for us is Diagnostics' install ID (docs/sharing.md), so our patch of the library
+ * staged rollout. Unpatched, it also sends that ID with every feed read. Our patch of the library
  * (patches/electron-updater@6.8.9.patch) sends none, every copy takes every release, and an
  * earlier version's file is removed (docs/alpha.md, "Update channels").
  */

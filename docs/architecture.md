@@ -547,10 +547,9 @@ The app's own release workflows and Homebrew cask distribution carry the release
 - **Mock triage** (unchanged from revision 2): tokens/`Firstmate.jsx`/`Crewmate.jsx`/waveform/copy port nearly as-is; the Babel/UMD runtime, fake phase machine, demo data, and settings interactions are prototype-only; onboarding, sign-in, errors/empty states, download UX, update indicator, and first-run need net-new design.
   The first launch landed 2026-09-19 (`docs/first-launch.md`): the stage carries the gate while no model can answer the first mate (Claude included since rev-9), and the first mate's own note is the first card.
 
-## 12. Telemetry (decision D-12, removed in this fork)
+## 12. Telemetry (decision D-12)
 
-The app sends no telemetry.
-Diagnostics (allowlisted anonymous events to a hosted Umami with a random install ID), the update check's active mark and the Contribution switch are gone, with their build-time host and website-id defines.
+The app sends no telemetry: no usage events, no update-check mark and no build-time analytics host.
 `enableInstallTelemetry: false` stays set on Pi so Pi itself phones nothing.
 `docs/sharing.md` lists the author hosts that remain (the update feed, the phone relay and page links) and the test that keeps the list closed.
 
@@ -568,7 +567,7 @@ Diagnostics (allowlisted anonymous events to a hosted Umami with a random instal
 | D-9 | Cards: decision/task-result/note (live-prototype retired into the decision); uniform header + body + actions; freeform body on our design-system stylesheet |
 | D-10 | Voice keybind: focused-window quick press toggles talking; a hold ends on release; never ask for Input Monitoring |
 | D-11 | Machines cut from v1 entirely; architecture must keep them cheap to add (the session factory, `machine` on every spec; amended 2026-09-27). **Amended 2026-10-03**: the captain's multi-machine plan (FI3-673) adds them back - one home Mac, views and computers that run work over one paired connection (§9, `docs/connection.md`). The captain held it development-only behind one switch, `multiMachineEnabled`, so a release never showed a partial build; on 2026-10-07 the captain lifted it ("let's also remove gating for the multi-machine setup"): the switch is gone, and every build offers it |
-| D-12 | Telemetry: removed in this fork. The app sends no usage events and no active mark - §12, `docs/sharing.md` |
+| D-12 | Telemetry: none. The app sends no usage events and no active mark - §12, `docs/sharing.md` |
 | D-13 | Retention: audio never persisted; purge control. **Amended 2026-09-08 (task-system D2)**: a task row, its timeline and its session JSONL are durable - settling removes only the worktree and branch; the purge is the one destructive control; session pruning is a measured proposal (`docs/task-retention.md`), never automatic. **Amended by FI3-1199**: a closed task's leftover files go a week after the close; its sessions, card copies and record stay |
 | D-15 | Naming: "Firstmate 3000" · `com.kunchenguid.firstmate3000` · cask `firstmate-3000` · repo `kunchenguid/firstmate-3000` |
 | D-16 | Dark + light themes both ship in v1 |

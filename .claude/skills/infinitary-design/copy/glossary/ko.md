@@ -52,13 +52,11 @@ Particles after a filled value are avoided by word order, or written in the pair
 | crewmate | 선원 | One helper; "Crewmate" as a tab label is 선원 |
 | custom API | 사용자 지정 API | A connection to a model server the person adds themselves; macOS Korean says 사용자 지정 |
 | Decision / Note / Attention | 결정 / 알림 / 주의 | Card kinds |
-| decision records | 결정 기록 | What Contribution sends; "redacted" is 민감한 내용을 가린 |
 | decisions / decision model | 결정 / 결정 모델 | The Decisions section |
 | default (a card question's option a skip sends) | 기본값 | The option a skipped card question sends. |
 | Delivery | 전달 방식 | Pull request, batched pull request, local merge, built in place |
 | demo / recording | 데모 / 녹화본 | Replaces video and clip |
 | devices | 기기 | |
-| Diagnostics / Contribution (Sharing) | 진단 / 기여 | The two Sharing switches |
 | direction (a standing knowledge entry) | 지침 | Its kinds: instruction 지시, advice 조언 |
 | discard | 폐기, 폐기하다 | |
 | Done / Got it | 완료 / 확인 | |

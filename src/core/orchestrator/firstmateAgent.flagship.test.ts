@@ -643,7 +643,7 @@ describe("the seat seam: the factory comes from the binding (W1 S4)", () => {
     await tick();
     // The Pi seat is never asked to serve a Claude binding.
     expect(specs).toEqual([]);
-    expect(turns).toEqual([{ trigger: "captain", failed: true, reason: "no_session" }]);
+    expect(turns).toEqual([{ trigger: "captain", failed: true }]);
     const card = cards().find((entry) => entry.title === "Your first mate hit a problem");
     expect(card?.body).toContain("Claude cannot run your first mate.");
   });

@@ -4761,10 +4761,6 @@
 "shellConversationYesterday" = "Yesterday";
 "shellConversationYouChose" = "You chose “%1$@”";
 "shellConversationYouReplied" = "You replied “%1$@”";
-"shellDiagnosticsOk" = "OK";
-"shellDiagnosticsRetry" = "Try Turn off or OK again to save your choice.";
-"shellDiagnosticsSaving" = "Saving...";
-"shellDiagnosticsTurnOff" = "Turn off";
 "shellGateBack" = "Where I live";
 "shellGateChoiceAnother" = "Another computer";
 "shellGateChoiceAnotherSub" = "Let me run on another computer. You control me from here.";

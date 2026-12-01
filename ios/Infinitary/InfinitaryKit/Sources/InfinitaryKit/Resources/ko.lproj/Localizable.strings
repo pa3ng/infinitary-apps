@@ -4763,10 +4763,6 @@
 "shellConversationYesterday" = "어제";
 "shellConversationYouChose" = "“%1$@”을(를) 고름";
 "shellConversationYouReplied" = "“%1$@”(이)라고 답함";
-"shellDiagnosticsOk" = "확인";
-"shellDiagnosticsRetry" = "선택을 저장하려면 끄기나 확인을 다시 누르세요.";
-"shellDiagnosticsSaving" = "저장 중...";
-"shellDiagnosticsTurnOff" = "끄기";
 "shellGateBack" = "제가 사는 곳";
 "shellGateChoiceAnother" = "다른 컴퓨터";
 "shellGateChoiceAnotherSub" = "다른 컴퓨터에서 저를 실행해 주세요. 조작은 여기서 합니다.";

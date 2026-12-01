@@ -4761,10 +4761,6 @@
 "shellConversationYesterday" = "Gestern";
 "shellConversationYouChose" = "Du hast „%1$@“ gewählt";
 "shellConversationYouReplied" = "Du hast „%1$@“ geantwortet";
-"shellDiagnosticsOk" = "OK";
-"shellDiagnosticsRetry" = "Drück noch einmal auf „Ausschalten“ oder „OK“, um deine Wahl zu speichern.";
-"shellDiagnosticsSaving" = "Wird gespeichert ...";
-"shellDiagnosticsTurnOff" = "Ausschalten";
 "shellGateBack" = "Wo ich wohne";
 "shellGateChoiceAnother" = "Ein anderer Computer";
 "shellGateChoiceAnotherSub" = "Lass mich auf einem anderen Computer laufen. Du steuerst mich von hier aus.";

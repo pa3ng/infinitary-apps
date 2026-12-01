@@ -186,10 +186,8 @@ export const settingsChannels = {
     request: z.tuple([]),
     response: shellPreferencesSchema,
   },
-  // The two switches (roadmap 1.4, `src/shared/sharing.ts`): what may leave
-  // this machine for us. The window sets a switch, says the payload was
-  // viewed, reads the payload, and answers the one-time ask; every write
-  // pushes the whole view as `inf:sharing`.
+  // Kept for older windows and phones (`src/shared/sharing.ts`): each answers
+  // inertly and records nothing, and `inf:sharing` is never pushed.
   "inf:settings:sharing:get": {
     effect: "read",
     surface: "core",
@@ -225,9 +223,7 @@ export const settingsChannels = {
     request: z.tuple([sharingAskAnswerSchema]),
     response: sharingViewSchema,
   },
-  // A paired phone hands one of its usage events to its computer, which
-  // sends it only while its own Diagnostics would (docs/sharing.md, "A
-  // phone's events"). The answer says nothing of the switch.
+  // A paired phone's usage event: accepted and dropped (docs/sharing.md).
   "inf:settings:sharing:phone": {
     effect: "change",
     surface: "core",

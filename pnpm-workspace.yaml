@@ -49,8 +49,8 @@ minimumReleaseAge: 0
 #   `file` for every file of both slices; every classification stays the same
 #   (INF-1418; docs/architecture.md section 10). Re-make it on an upgrade.
 # - electron-updater: ours, kept across upgrades. A feed read sends no
-#   x-user-staging-id, the library's random per-install ID, so Diagnostics'
-#   install ID stays the one identifier that leaves for us (INF-4948;
+#   x-user-staging-id, the library's random per-install ID, so no
+#   identifier leaves for the author (INF-4948;
 #   docs/alpha.md "Update channels"). Re-make it on an upgrade;
 #   src/main/host/macUpdateFeed.test.ts fails while it is missing.
 # - @earendil-works/pi-coding-agent: ours, kept across upgrades (1.7.0 still

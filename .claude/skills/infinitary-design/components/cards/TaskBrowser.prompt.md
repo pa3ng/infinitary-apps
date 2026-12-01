@@ -133,7 +133,7 @@ That click opens the page in the kept profile, signed in, hands it back to the c
 `Sign in myself` is the ordinary handoff above.
 
 Settings → Secrets lists them last, under the micro label `SIGNED-IN SITES`, after Protected secrets, in every storage state (`components/secrets/SecretsTab`, "Signed-in sites").
-Where the window offers no Secrets tab - a build without protected storage, or a computer that controls another - Settings → General lists them instead, after Sharing.
+Where the window offers no Secrets tab - a build without protected storage, or a computer that controls another - Settings → General lists them instead.
 One `--text-sm --fg-2` line leads: "Sites you signed in to in a task's browser.
 Each computer keeps its own in its own browser profile.
 For each site, later tasks use it without asking or ask you each time."

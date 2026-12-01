@@ -120,7 +120,7 @@ function timesSent(channel: string, args: readonly unknown[]): boolean {
 
 /**
  * The pushes a view shows, with what its Settings follow: a sign-in's steps,
- * the sign-ins where projects live, integrations, Diagnostics, and the
+ * the sign-ins where projects live, integrations, and the
  * computers and phones with their sign-ins (`DEVICES_FROM_A_VIEW`). The
  * rest are the other Mac's own: its look, voice and panels.
  */

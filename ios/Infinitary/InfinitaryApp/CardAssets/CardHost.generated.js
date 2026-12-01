@@ -117116,114 +117116,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `You replied “${words2}”`;
   }
-  function shellDiagnosticsOk() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `حسنًا`;
-      case "de":
-        return `OK`;
-      case "es":
-        return `Aceptar`;
-      case "fr":
-        return `OK`;
-      case "ja":
-        return `OK`;
-      case "ko":
-        return `확인`;
-      case "pt-BR":
-        return `OK`;
-      case "zh-Hans":
-        return `好`;
-      case "zh-Hant":
-        return `好`;
-      case "en-XA":
-        return `[ÖĶ ~]`;
-      case "ar-XB":
-        return `‮OK‬`;
-    }
-    return `OK`;
-  }
-  function shellDiagnosticsRetry() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `اضغط «إيقاف» أو «حسنًا» مجددًا لحفظ اختيارك.`;
-      case "de":
-        return `Drück noch einmal auf „Ausschalten“ oder „OK“, um deine Wahl zu speichern.`;
-      case "es":
-        return `Vuelve a presionar Desactivar o Aceptar para guardar tu elección.`;
-      case "fr":
-        return `Appuyez de nouveau sur Désactiver ou OK pour enregistrer votre choix.`;
-      case "ja":
-        return `選択を保存するには、もう一度「オフにする」か「OK」を押してください。`;
-      case "ko":
-        return `선택을 저장하려면 끄기나 확인을 다시 누르세요.`;
-      case "pt-BR":
-        return `Tente Desativar ou OK de novo para salvar sua escolha.`;
-      case "zh-Hans":
-        return `请再次点击“关闭”或“好”来保存你的选择。`;
-      case "zh-Hant":
-        return `請再按一次「關閉」或「好」來儲存你的選擇。`;
-      case "en-XA":
-        return `[Ţŕý Ţûŕñ öƒƒ öŕ ÖĶ áĝáîñ ţö šáṽé ýöûŕ çĥöîçé. ~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Try Turn off or OK again to save your choice.‬`;
-    }
-    return `Try Turn off or OK again to save your choice.`;
-  }
-  function shellDiagnosticsSaving() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `جارٍ الحفظ...`;
-      case "de":
-        return `Wird gespeichert ...`;
-      case "es":
-        return `Guardando...`;
-      case "fr":
-        return `Enregistrement...`;
-      case "ja":
-        return `保存中...`;
-      case "ko":
-        return `저장 중...`;
-      case "pt-BR":
-        return `Salvando...`;
-      case "zh-Hans":
-        return `正在保存...`;
-      case "zh-Hant":
-        return `儲存中…`;
-      case "en-XA":
-        return `[Šáṽîñĝ... ~~~]`;
-      case "ar-XB":
-        return `‮Saving...‬`;
-    }
-    return `Saving...`;
-  }
-  function shellDiagnosticsTurnOff() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `إيقاف`;
-      case "de":
-        return `Ausschalten`;
-      case "es":
-        return `Desactivar`;
-      case "fr":
-        return `Désactiver`;
-      case "ja":
-        return `オフにする`;
-      case "ko":
-        return `끄기`;
-      case "pt-BR":
-        return `Desativar`;
-      case "zh-Hans":
-        return `关闭`;
-      case "zh-Hant":
-        return `關閉`;
-      case "en-XA":
-        return `[Ţûŕñ öƒƒ ~~~]`;
-      case "ar-XB":
-        return `‮Turn off‬`;
-    }
-    return `Turn off`;
-  }
   function shellGateBack() {
     switch (currentLanguage()) {
       case "ar":
@@ -131742,10 +131634,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     shellConversationYesterday,
     shellConversationYouChose,
     shellConversationYouReplied,
-    shellDiagnosticsOk,
-    shellDiagnosticsRetry,
-    shellDiagnosticsSaving,
-    shellDiagnosticsTurnOff,
     shellGateBack,
     shellGateChoiceAnother,
     shellGateChoiceAnotherSub,
@@ -135870,10 +135758,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "shellConversationYesterday": [],
     "shellConversationYouChose": ["label"],
     "shellConversationYouReplied": ["words"],
-    "shellDiagnosticsOk": [],
-    "shellDiagnosticsRetry": [],
-    "shellDiagnosticsSaving": [],
-    "shellDiagnosticsTurnOff": [],
     "shellGateBack": [],
     "shellGateChoiceAnother": [],
     "shellGateChoiceAnotherSub": [],

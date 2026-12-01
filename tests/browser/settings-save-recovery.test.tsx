@@ -86,7 +86,7 @@ async function closeSettings() {
   await expect.element(page.getByRole("button", { name: "Settings", exact: true })).toBeVisible();
 }
 
-/** The panels switch and Diagnostics, as the core keeps them. */
+/** The panels switch, as the core keeps it. */
 function answerGeneral(bridge: FakeBridge, home: Answers, refuse: Refusals) {
   const preferences = home["inf:shell:preferences"];
   if (!preferences || typeof preferences === "function") throw new Error("No preferences");

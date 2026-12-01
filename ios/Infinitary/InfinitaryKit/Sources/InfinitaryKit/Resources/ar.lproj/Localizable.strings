@@ -4761,10 +4761,6 @@
 "shellConversationYesterday" = "أمس";
 "shellConversationYouChose" = "اخترت «%1$@»";
 "shellConversationYouReplied" = "رددت «%1$@»";
-"shellDiagnosticsOk" = "حسنًا";
-"shellDiagnosticsRetry" = "اضغط «إيقاف» أو «حسنًا» مجددًا لحفظ اختيارك.";
-"shellDiagnosticsSaving" = "جارٍ الحفظ...";
-"shellDiagnosticsTurnOff" = "إيقاف";
 "shellGateBack" = "أين أسكن";
 "shellGateChoiceAnother" = "حاسوب آخر";
 "shellGateChoiceAnotherSub" = "دعني أعمل على حاسوب آخر. وتتحكم بي من هنا.";

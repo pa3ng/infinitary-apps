@@ -25,7 +25,7 @@ One rule, one summary and one way of opening serve every place; a card body's ke
   A choice's label in a card body is not such a control: its key links, a click on the key opens the task and leaves the choice as it was, and the label's other words still pick it.
   The last turn above the input is plain text, never a link, so its keys stay text too (`VoiceInput.prompt.md`).
   A confirmation sentence - Drop task's, a board move's - stays text, since following a link would abandon the confirmation.
-  The summary never takes the pointer, so its keys stay text; so do the board's passing status line, Diagnostics' raw records, inputs, menus, notifications and what a screen reader announces.
+  The summary never takes the pointer, so its keys stay text; so do the board's passing status line, inputs, menus, notifications and what a screen reader announces.
 - **How it reads.**
   In words - a card's body or title, a thread line, the record's Now line, its Waiting on box and the words of a task, a refusal, a finding's statement - as the body's other links: `--accent`, underlined, in the font around it, with a pointer cursor; resting on it gives it the row hover surface (`--bg-3`, `--radius-s`).
   In a dense list - an Activity line, the record's Activity and Details, a Usage row, Knowledge's who-and-when lines - it keeps the list's own type and color (the dim mono a key has there), underlined, and turns `--accent` while it is rested on or focused, so a column of keys never outshouts the words.

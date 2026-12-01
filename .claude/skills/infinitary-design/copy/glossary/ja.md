@@ -62,7 +62,6 @@ A number placeholder sits directly against its counter with no space (「{count}
 | Delivery | 届け方 | Record label; 配信 or デプロイ would mislead. |
 | demo | デモ | Plain loanword. |
 | Devices | デバイス | Settings section name. |
-| Diagnostics (Settings → Sharing) | 診断 | |
 | Dictation | 音声入力 | macOS Japanese names the feature 音声入力. |
 | direction (a standing direction) | 方針 | Kept apart from 指示, which is the Instruction kind. |
 | discard | 破棄 | Standard for dropping unsaved work. |
