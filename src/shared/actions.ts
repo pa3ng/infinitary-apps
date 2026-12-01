@@ -75,7 +75,6 @@ import {
 import { savedResetLines } from "./savedResetActions";
 import { settingsActs } from "./settingsActs";
 import { costLimitValue, enabledValue, fontsValue, panelsSwitchValue } from "./settingValues";
-import type { SharingView } from "./sharing";
 import { showLines } from "./showActions";
 import { type DeviceSignIns, signInPlace } from "./signIns";
 import { summaryPointLines } from "./summaryPointActions";
@@ -1149,44 +1148,6 @@ const actionLines = {
     }),
     done: (v) =>
       `${v.host === "github.com" ? "GitHub" : v.host} signed out${v.where ? ` ${v.where}` : ""}`,
-  },
-  diagnostics: {
-    fields: ["diagnostics"],
-    ...owned(
-      "inf:settings:sharing:set",
-      "inf:settings:sharing:get",
-      "Diagnostics stays yours: Settings → General, beside the preview.",
-      "diagnostics changed",
-    ),
-    alwaysTrail: false,
-    readValue: (c) => ({
-      enabled: (c as { diagnostics: { enabled: boolean } }).diagnostics.enabled,
-    }),
-    done: (v) => `diagnostics ${v.enabled ? "on" : "off"}`,
-  },
-  contribution: {
-    fields: ["contribution"],
-    ...owned(
-      "inf:settings:sharing:set",
-      "inf:settings:sharing:get",
-      "Contribution stays yours; unavailable until its terms are published.",
-      "contribution changed",
-    ),
-    alwaysTrail: false,
-    readValue: (c) => ({
-      enabled: (c as { contribution: { enabled: boolean } }).contribution.enabled,
-    }),
-    done: (v) => `contribution ${v.enabled ? "on" : "off"}`,
-  },
-  "sharing-ask": {
-    ...owned(
-      "inf:settings:sharing:ask",
-      "inf:settings:sharing:get",
-      "Answering the sharing ask stays yours in Settings → General.",
-      "sharing ask answered",
-    ),
-    fields: ["contribute", "not-now"],
-    readValue: (c) => ({ askPending: (c as SharingView).askPending }),
   },
   purge: owned(
     "inf:retention:purge",

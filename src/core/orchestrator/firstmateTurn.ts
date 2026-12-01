@@ -1,11 +1,20 @@
 import type { AttachmentRef } from "@shared/attachments";
 import { type CutOff, isAuthFailureMessage } from "@shared/authFailure";
-import type { TurnFailureReason } from "@shared/diagnostics";
 import { isRunawayProviderError } from "@shared/plainProblem";
 import type { KnowledgeOrigin } from "../knowledge/origin";
 import type { TurnOrigin } from "./askCapture";
 import type { ReplyFacts } from "./replyLine";
 import type { TagSuggestionFacts } from "./tagSuggestionNote";
+
+/** Who a turn answered: the person, or the app's own operations. */
+export type TurnTrigger = "captain" | "operation";
+
+/**
+ * Why a turn failed, coarsely: the sign-in was refused, the provider's
+ * time limit was hit, the provider failed the turn, no session could
+ * start, or anything else.
+ */
+export type TurnFailureReason = "sign_in" | "time_limit" | "provider" | "no_session" | "error";
 
 /**
  * The running turn, field by field: what it read, did and met. One record
@@ -23,7 +32,7 @@ export type FirstmateTurn = {
   contextOverflow: boolean;
   /** The running turn's failure text, for the ask it files. */
   error?: string;
-  /** The coarse kind of this turn's first failure, for Diagnostics; never its text. */
+  /** The coarse kind of this turn's first failure, never its text. */
   failureKind?: TurnFailureReason;
   /**
    * Origin and create-gate for the in-flight turn, stamped from the wake

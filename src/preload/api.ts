@@ -608,21 +608,6 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
         ),
       getPreferences: () => invoke("inf:shell:preferences"),
       onPreferences: (listener) => subscribe("inf:shell:preferences", listener),
-      getSharing: () => invoke("inf:settings:sharing:get"),
-      setSharing: (channel, enabled) =>
-        readableRequest("inf:settings:sharing:set", () =>
-          invoke("inf:settings:sharing:set", channel, enabled),
-        ),
-      markSharingViewed: (channel) =>
-        readableRequest("inf:settings:sharing:viewed", () =>
-          invoke("inf:settings:sharing:viewed", channel),
-        ),
-      sharingPreview: () => invoke("inf:settings:sharing:preview"),
-      answerSharingAsk: (answer) =>
-        readableRequest("inf:settings:sharing:ask", () =>
-          invoke("inf:settings:sharing:ask", answer),
-        ),
-      onSharing: (listener) => subscribe("inf:sharing", listener),
     },
     models: {
       onChanged: (listener) => subscribe("inf:models:changed", listener),

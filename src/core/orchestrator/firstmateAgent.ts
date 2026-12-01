@@ -5,7 +5,6 @@ export type { FirstmateAgentOptions, FirstmateTurnOutcome } from "./firstmateAge
 import { createHash, randomUUID } from "node:crypto";
 import type { ActionName } from "@shared/actions";
 import type { AttachmentRef } from "@shared/attachments";
-import type { TurnTrigger } from "@shared/diagnostics";
 import { AUTOMATIC_EMOTE_WORDS, type HostReplyEmote } from "@shared/emotes";
 import { PROGRESS_TOOL_NAMES } from "@shared/events";
 import type { LastTurnReply } from "@shared/lastTurn";
@@ -45,6 +44,7 @@ import {
   endedTurn,
   type FirstmateTurn,
   type TurnEnd,
+  type TurnTrigger,
   turnFailureReason,
 } from "./firstmateTurn";
 

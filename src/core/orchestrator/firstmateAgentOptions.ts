@@ -1,6 +1,6 @@
 import type { ActionActor, ActionName } from "@shared/actions";
 import type { CutOff } from "@shared/authFailure";
-import type { TurnFailureReason, TurnTrigger } from "@shared/diagnostics";
+import type { TurnFailureReason, TurnTrigger } from "./firstmateTurn";
 import type { FmEvent, FmUsage } from "@shared/events";
 import type { ForgeSignInState } from "@shared/forges";
 import type { ModelsCatalogView, QuotaSnapshotView, Slot } from "@shared/quota";
@@ -240,8 +240,7 @@ export type FirstmateAgentOptions = {
   seats?: SessionFactories;
   /**
    * A turn settled: who it answered and, when it failed, the coarse kind
-   * of failure. Diagnostics' `main_agent_turn_end` / `_failed` listen
-   * (`docs/sharing.md`); nothing of the turn's content is passed.
+   * of failure; nothing of the turn's content is passed.
    */
   onTurnSettled?: (outcome: FirstmateTurnOutcome) => void;
   /**

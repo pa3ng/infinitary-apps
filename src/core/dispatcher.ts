@@ -67,6 +67,7 @@ import {
   readAppPanelFiles,
   readPanelLibrary,
 } from "./personal/panelLibrary";
+import { INERT_SHARING_PREVIEW, INERT_SHARING_VIEW } from "@shared/sharing";
 import { answerPhoneAsk, isPhoneAsk, phoneOnly } from "./phoneAsks";
 import type { CustomApiFileSource } from "./pi/customApiFileSource";
 import type { AuthInteractionBridge } from "./pi/piAuth";
@@ -1054,18 +1055,13 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
 
     "inf:shell:preferences": () => services.preferences.get(),
 
-    // The two switches (roadmap 1.4): every write goes through the one
-    // writer, which pushes the whole view back as `inf:sharing`.
-    "inf:settings:sharing:get": () => services.sharing.get(),
-
-    "inf:settings:sharing:set": (channel, enabled) => services.sharing.setSwitch(channel, enabled),
-
-    "inf:settings:sharing:viewed": (channel) => services.sharing.markViewed(channel),
-
-    "inf:settings:sharing:preview": () => services.sharing.preview(),
-
-    "inf:settings:sharing:ask": (answer) => services.sharing.answerAsk(answer),
-
+    // Sharing is gone (src/shared/sharing.ts): every request stays in the
+    // contract and answers inertly, so an older phone or computer still connects.
+    "inf:settings:sharing:get": () => INERT_SHARING_VIEW,
+    "inf:settings:sharing:set": () => INERT_SHARING_VIEW,
+    "inf:settings:sharing:viewed": () => INERT_SHARING_VIEW,
+    "inf:settings:sharing:preview": () => INERT_SHARING_PREVIEW,
+    "inf:settings:sharing:ask": () => INERT_SHARING_VIEW,
     "inf:settings:sharing:phone": phoneOnly("inf:settings:sharing:phone"),
 
     "inf:settings:dictation:get": () => services.settings.getDictation(),

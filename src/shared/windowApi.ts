@@ -161,7 +161,6 @@ import type {
   SecretRehearsalInput,
   SecretsView,
 } from "./secrets";
-import type { SharingAskAnswer, SharingChannel, SharingPreview, SharingView } from "./sharing";
 import type { DeviceSignInEvent, DeviceSignIns } from "./signIns";
 import type { StandbyReady, StandbyViews } from "./standby";
 import type { SummaryPoint, SummaryPointView } from "./summaryPoint";
@@ -990,21 +989,6 @@ export type FirstmateApi = {
     /** All of it, as the one value the host applies; pushed on every write. */
     getPreferences: () => Promise<ShellPreferences>;
     onPreferences: (listener: (preferences: ShellPreferences) => void) => () => void;
-    /**
-     * The two switches (roadmap 1.4): what may leave this machine for us.
-     * Diagnostics - the allowlisted anonymous events with an anonymous
-     * install ID (`src/shared/diagnostics.ts`) - is on by default and sends
-     * nothing until the person has been shown it once (the first-launch
-     * notice or the viewer); contribution is off. The preview is that
-     * payload, before and after a send; the ask is the one-time question
-     * at local-model enablement, answered once.
-     */
-    getSharing: () => Promise<SharingView>;
-    setSharing: (channel: SharingChannel, enabled: boolean) => Promise<SharingView>;
-    markSharingViewed: (channel: SharingChannel) => Promise<SharingView>;
-    sharingPreview: () => Promise<SharingPreview>;
-    answerSharingAsk: (answer: SharingAskAnswer) => Promise<SharingView>;
-    onSharing: (listener: (view: SharingView) => void) => () => void;
   };
   models: {
     /** Re-read model/use/readiness state after any confirmed model mutation. */

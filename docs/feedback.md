@@ -3,7 +3,7 @@
 `/feedback <words>` turns a person's report of a problem or an idea into an issue on Infinitary's own public project, which the person reads whole and publishes with one click.
 Nothing is published before that click: the one thing sent earlier is the search for similar issues, whose words pass the same guard.
 The issue goes under the person's own GitHub account, or through an issue form on GitHub when the app has no GitHub sign-in.
-It is not one of the Sharing switches (`docs/sharing.md`): the person writes it, reads it and sends it themselves.
+It sends nothing on its own (`docs/sharing.md`): the person writes it, reads it and sends it themselves.
 
 ## Where it starts
 

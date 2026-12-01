@@ -89,25 +89,13 @@ async function closeSettings() {
 /** The panels switch and Diagnostics, as the core keeps them. */
 function answerGeneral(bridge: FakeBridge, home: Answers, refuse: Refusals) {
   const preferences = home["inf:shell:preferences"];
-  const sharingRead = home["inf:settings:sharing:get"];
   if (!preferences || typeof preferences === "function") throw new Error("No preferences");
-  if (!sharingRead || typeof sharingRead === "function") throw new Error("No sharing");
   let saved = preferences;
-  let sharing = sharingRead;
   bridge.answer("inf:shell:preferences", () => saved);
   bridge.answer("inf:settings:panels:set", async (enabled) => {
     await refuse.check("inf:settings:panels:set");
     saved = { ...saved, panels: { enabled, offReason: enabled ? null : "captain" } };
     return saved.panels;
-  });
-  bridge.answer("inf:settings:sharing:get", () => sharing);
-  bridge.answer("inf:settings:sharing:set", async (channel, enabled) => {
-    await refuse.check("inf:settings:sharing:set");
-    sharing =
-      channel === "diagnostics"
-        ? { ...sharing, diagnostics: { ...sharing.diagnostics, enabled } }
-        : { ...sharing, contribution: { ...sharing.contribution, enabled } };
-    return sharing;
   });
 }
 
@@ -218,7 +206,7 @@ test("a refused Settings save keeps what is saved, says why, and saves when trie
   await openSize();
   await openWindow(bridge);
 
-  // Section: panels and sharing refusals keep the saved switch and say why.
+  // Section: panels refusals keep the saved switch and say why.
   {
     await openSettings();
     await expect.poll(() => checked("your-panels")).toBe("true");
@@ -234,24 +222,9 @@ test("a refused Settings save keeps what is saved, says why, and saves when trie
     await expect.poll(() => alertOf("your-panels")).toBeNull();
     expect(bridge.requests("inf:settings:panels:set")).toEqual([[false], [false]]);
 
-    const before = (await bridge.api.settings.getSharing()).diagnostics.enabled;
-    await expect.poll(() => checked("diagnostics")).toBe(String(before));
-    refuse.refuseNext("inf:settings:sharing:set");
-    await userEvent.click(switchOf("diagnostics") as HTMLElement);
-    await expectRefusal(() => alertOf("diagnostics"));
-    expect(checked("diagnostics")).toBe(String(before));
-    await userEvent.click(switchOf("diagnostics") as HTMLElement);
-    await expect.poll(() => checked("diagnostics")).toBe(String(!before));
-    await expect.poll(() => alertOf("diagnostics")).toBeNull();
-    expect(bridge.requests("inf:settings:sharing:set")).toEqual([
-      ["diagnostics", !before],
-      ["diagnostics", !before],
-    ]);
-
     await closeSettings();
     await openSettings();
     await expect.poll(() => checked("your-panels")).toBe("false");
-    await expect.poll(() => checked("diagnostics")).toBe(String(!before));
     await closeSettings();
   }
 

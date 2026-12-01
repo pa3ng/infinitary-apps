@@ -97,7 +97,6 @@ it("collects every spec once, isolates app boundaries and serializes voice, pain
     "card-containment.spec.ts",
     "card-effect-gate.spec.ts",
     "card-scripts.spec.ts",
-    "sharing.spec.ts",
     "preferences.spec.ts",
     "quota-live-sensor.spec.ts",
     "personal-panels-hardening.spec.ts",

@@ -21,9 +21,9 @@ The release publishes the verified ZIP to the Homebrew tap as well as the config
 Cask publication keeps its style, compatibility, immutability and channel-isolation gates; direct installation and native updates do not require Homebrew.
 Historical download URLs stay available; the readers retain their exact-version fallback for older paired computers.
 
-- Contribution stays hidden until approved terms are published; [Infinitary’s privacy policy](https://getinfinitary.com/privacy) covers Diagnostics and phone notifications.
-  The alpha notice ships with the build, and outside code merges only once its author accepted the Contributor License Agreement (`CLA.md`; `docs/public-ci.md`, "Outside contributors").
-  The amendment is the EONA alpha-before-incorporating decision (captain, 2026-09-22: "on from the first cask: an anonymous daily count, opt-out, disclosed in the notice"), widened by the captain the same day for funnel and retention accounting: the Diagnostics switch is ON by default and carries an allowlisted set of anonymous usage events - the app opening, a first mate turn ending or failing, the first-run funnel - with the app version and an anonymous random install ID that resets when Diagnostics is turned off and back on, never anything typed; it is disclosed in the alpha notice and on the first launch, and turned off by the switch (`docs/sharing.md` is the one home).
+- The alpha notice ships with the build, and outside code merges only once its author accepted the Contributor License Agreement (`CLA.md`; `docs/public-ci.md`, "Outside contributors").
+  [Infinitary’s privacy policy](https://getinfinitary.com/privacy) covers phone notifications.
+  This fork sends no usage events (`docs/sharing.md`).
 
 ## Update channels
 
@@ -45,8 +45,8 @@ The host enables native replacement only for an installed release Mac, not a dev
   An app open on another computer follows the version its home runs instead, whatever its channel, by that version's own manifest (`docs/view.md`, "Following the home's version").
   The native library's channel setter enables downgrades, so the adapter explicitly disables them afterward.
 - **No identifier.**
-  Unpatched, `electron-updater` keeps a random per-install ID in the data folder (`.updaterId`) and sends it as `x-user-staging-id` with every feed read, whatever the Diagnostics switch says.
-  Our patch of it (`patches/electron-updater@6.8.9.patch`) sends none, so Diagnostics' install ID stays the one identifier that leaves for us (`docs/sharing.md`).
+  Unpatched, `electron-updater` keeps a random per-install ID in the data folder (`.updaterId`) and sends it as `x-user-staging-id` with every feed read, on every feed read.
+  Our patch of it (`patches/electron-updater@6.8.9.patch`) sends none, so no identifier leaves for the author (`docs/sharing.md`).
   The adapter puts every copy in every release, since the library's staged-rollout check would otherwise mint that ID for a feed naming a `stagingPercentage`, which our feeds never name.
   It removes a `.updaterId` an earlier version left, from the folder the library used.
   `src/main/host/macUpdateFeed.test.ts` reads a feed through the adapter and the patched library and holds all three.
@@ -895,7 +895,7 @@ Reuse neither waives an installed check nor establishes a new signed pass until 
 ## The alpha notice
 
 `packaging/alpha-notice.txt` remains the one home of the alpha notice and appears on every release's notes.
-Its Diagnostics disclosure and opt-out remain unchanged (`docs/sharing.md`).
+It says the build sends no usage events (`docs/sharing.md`).
 A reviewed wording change reaches new releases; historical releases are never silently rewritten.
 
 ## Versions

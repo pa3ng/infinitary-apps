@@ -236,12 +236,6 @@ describe("signed release workflow", () => {
     expect(workflow).toContain("gh release download");
     expect(workflow).toContain("shasum -a 256 -c");
   });
-
-  it("takes the umami config from repository variables, not secrets", () => {
-    expect(workflow).toContain("vars.INFINITARY_UMAMI_HOST");
-    expect(workflow).toContain("vars.INFINITARY_UMAMI_WEBSITE_ID");
-    expect(workflow).not.toContain("secrets.INFINITARY_UMAMI");
-  });
 });
 
 /** A valid checksum: the generator refuses anything but 64 lowercase hex digits. */

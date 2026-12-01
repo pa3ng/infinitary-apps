@@ -20,7 +20,6 @@ import { releaseNotesView } from "./releaseNotes/shown";
 import { loadCatalog, ReleaseNotesService } from "./releaseNotes/startup";
 import { bundledSource, recordLaunch } from "./releaseTracking";
 import type { HomeRouting } from "./routing/homeRouting";
-import type { SharingService } from "./sharing/sharingService";
 import type { StandIns } from "./standIns";
 import type { CardStore } from "./storage/cardStore";
 import type { SettingsStore } from "./storage/settingsStore";
@@ -71,7 +70,6 @@ export function startFirstLaunch(options: {
   supervisor: {
     cards: Pick<CrewSupervisor["cards"], "addRecordedFirstmateNote" | "has" | "takeDown">;
   };
-  sharing: Pick<SharingService, "record">;
   deviceSetup: Pick<DeviceSetup, "readsGate" | "firstmateAnswers">;
   now: () => number;
   emit: CoreEventSink;
@@ -141,7 +139,6 @@ export function startFirstLaunch(options: {
     },
     createFirstCrewmateNote: presentFirstCrewmateNote(supervisor.cards),
     now,
-    onStep: (step) => options.sharing.record({ name: `ftue_${step}`, data: {} }),
     // A computer that joined while no subscription answered gets its setup card now, behind the welcome.
     onGateClosed: () => options.deviceSetup.firstmateAnswers(),
   });

@@ -60,7 +60,6 @@ import {
   releaseTrackingSchema,
   UNKNOWN_RELEASE_TRACKING,
 } from "@shared/releaseTracking";
-import { DEFAULT_SHARING, type Sharing, sharingSchema } from "@shared/sharing";
 import { DEFAULT_SUMMARY_POINT, type SummaryPoint, summaryPointSchema } from "@shared/summaryPoint";
 import { tagCheckReachSchema } from "@shared/tagCheck";
 import { z } from "zod";
@@ -535,23 +534,6 @@ export class SettingsStore {
 
   setKeymap(keymap: SavedKeymap): void {
     this.set("keyboard", keymap);
-  }
-
-  /**
-   * A missing row is a fresh install (Diagnostics on). A row that is
-   * there but unreadable could have been someone's "off", so it reads as
-   * off rather than as the default.
-   */
-  getSharing(): Sharing {
-    const raw = this.get("sharing");
-    if (raw === undefined && !this.has("sharing")) return DEFAULT_SHARING;
-    const parsed = sharingSchema.safeParse(raw);
-    if (parsed.success) return parsed.data;
-    return { ...DEFAULT_SHARING, diagnostics: { ...DEFAULT_SHARING.diagnostics, enabled: false } };
-  }
-
-  setSharing(sharing: Sharing): void {
-    this.set("sharing", sharing);
   }
 
   /** The dev-only local seat's row (roadmap 1.7); a packaged build never reads it. */

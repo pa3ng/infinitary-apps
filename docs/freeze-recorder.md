@@ -73,7 +73,7 @@ A stall with no collection in it, and an old line, leave `gc` absent.
 Each line, started or completed, also carries `system`, the watchdog's newest reading of the whole computer's memory ("The system's memory").
 `build` preserves the recording computer's existing source identity (version, source commit or unknown, and whether its source is mutable), not the investigating checkout's identity.
 It reads that identity from the installed source index alone (`readSelfSourceIdentity`), never checking each indexed file, so reading it at a start reads two small files.
-It records no arguments, values or text, and nothing sends it anywhere: Diagnostics sends nothing new.
+It records no arguments, values or text, and nothing sends it anywhere.
 
 A line's names can be marked `uncertain`:
 

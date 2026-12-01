@@ -2,12 +2,11 @@ import { parseInvokeRequest } from "@shared/ipc";
 import type { PhonePushAnswer } from "@shared/phonePush";
 import type { DevicePairing } from "./devices/pairing";
 import type { CoreActor } from "./dispatcher";
-import type { PhoneDiagnosticEvent, SharingService } from "./sharing/sharingService";
 
 /**
  * A paired phone's own word, which only that phone hands, named by the
- * connection: its usage events (docs/sharing.md, "A phone's events") and
- * where its cards are pushed (docs/phone-push.md). The computer's window,
+ * connection: the usage events an older phone still hands over, which are
+ * dropped, and where its cards are pushed (docs/phone-push.md). The computer's window,
  * the local door and a Mac are refused.
  */
 export const PHONE_ASKS = {
@@ -29,7 +28,6 @@ export function phoneOnly(channel: PhoneAsk): () => never {
 
 export async function answerPhoneAsk(
   services: {
-    sharing: Pick<SharingService, "recordPhone">;
     devices: Pick<DevicePairing, "setPush">;
   },
   channel: PhoneAsk,
@@ -42,13 +40,7 @@ export async function answerPhoneAsk(
     const [registration] = parseInvokeRequest("inf:devices:push", rawArgs);
     return services.devices.setPush(actor.view, registration);
   }
-  // A phone's usage event goes under that phone's own install ID.
-  const [event] = parseInvokeRequest("inf:settings:sharing:phone", rawArgs);
-  services.sharing.recordPhone(
-    actor.view,
-    { name: event.name, data: event.data } as PhoneDiagnosticEvent,
-    event.version,
-    event.at,
-  );
+  // A phone's usage event is validated and dropped: nothing is recorded or sent.
+  parseInvokeRequest("inf:settings:sharing:phone", rawArgs);
   return null;
 }

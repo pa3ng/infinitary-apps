@@ -1,61 +1,28 @@
 import { z } from "zod";
-import {
-  DIAGNOSTIC_VERSION_PATTERN,
-  PHONE_DEVICES,
-  PHONE_DIAGNOSTIC_EVENT_NAMES,
-  type PhoneDiagnosticEventName,
-} from "./diagnostics";
 
 /**
- * The two switches (roadmap 1.4; captain locks F2b and F4c; Diagnostics on by default since the captain's decision
- * of 2026-09-22, and widened to the event set by the captain the same day):
- * what may leave this machine FOR US. No feature is gated on either.
- *
- * - `diagnostics`: the events `src/shared/diagnostics.ts` declares - the
- *   app launching, a Firstmate turn ending or failing, and the first-run
- *   funnel, and a paired phone's own events under its own ID - each with
- *   enum/boolean/number fields, the app version and an
- *   anonymous random install ID, and never a transcript, a prompt, code, a
- *   card body or anything else a person wrote. It is ON by default (the
- *   switch is the opt-out), and nothing goes until the person has been
- *   told: the first-launch notice or the Settings viewer painted.
- * - `contribution`: redacted records of the Firstmate's own decisions (the
- *   R2 `decided` events, the shapes the corpus export packages). Off by
- *   default; it has no destination until the terms are published, and the
- *   switch is absent from every build until then (`DATA_TERMS.published`).
- *
- * Each switch remembers when the person was first SHOWN what it sends (the
- * first-launch notice or the viewer painted) and when it last SENT
- * anything; nothing is sent before the first showing.
- *
- * `ask` is the one-time ask at local-model enablement (F4c): asked once,
- * answered once, never repeated by the app on its own.
+ * Sharing is gone: nothing leaves this computer for the app's author.
+ * These shapes stay only so the `inf:settings:sharing:*` requests and the
+ * `inf:sharing` push keep their place in the contract (major 16), which a
+ * paired phone or another computer still speaks. The core answers every
+ * request with `INERT_SHARING_VIEW` / `INERT_SHARING_PREVIEW`: all off,
+ * nothing recorded.
  */
 
-export const DATA_TERMS = {
-  /**
-   * Only published contribution terms can enable this: it puts
-   * the contribution switch on the General tab and lets the ask fire.
-   */
-  published: false,
-  version: "unpublished",
-} as const;
-
-/**
- * One event a paired phone hands its computer (docs/sharing.md, "A phone's
- * events"): a declared `ios_*` name, its fields, the phone's own app
- * version and when it happened on the phone. The computer keeps it only
- * while its own Diagnostics would send.
- */
+/** The `ios_*` event a phone may still hand over; the computer accepts and drops it. */
 export const phoneDiagnosticSchema = z.strictObject({
-  name: z.enum(
-    PHONE_DIAGNOSTIC_EVENT_NAMES as [PhoneDiagnosticEventName, ...PhoneDiagnosticEventName[]],
-  ),
-  data: z.strictObject({ device: z.enum(PHONE_DEVICES) }),
-  version: z.string().regex(DIAGNOSTIC_VERSION_PATTERN),
+  name: z.enum([
+    "ios_launch",
+    "ios_opened",
+    "ios_ftue_joined",
+    "ios_ftue_first_message",
+    "ios_message_sent",
+    "ios_card_answered",
+  ]),
+  data: z.strictObject({ device: z.enum(["iphone", "ipad"]) }),
+  version: z.string().regex(/^\d{1,6}\.\d{1,6}\.\d{1,6}(?:-[0-9A-Za-z.-]{1,40})?(?:\+[0-9A-Za-z.-]{1,40})?$/),
   at: z.number().int().nonnegative(),
 });
-export type PhoneDiagnostic = z.infer<typeof phoneDiagnosticSchema>;
 
 export const sharingChannelSchema = z.enum(["diagnostics", "contribution"]);
 export type SharingChannel = z.infer<typeof sharingChannelSchema>;
@@ -133,27 +100,6 @@ export const sharingSchema = z.strictObject({
 });
 export type Sharing = z.infer<typeof sharingSchema>;
 
-const OFF: SharingSwitch = { enabled: false, viewedAt: null, sentAt: null };
-
-/**
- * A fresh install: Diagnostics on (sending once the person has been told;
- * the install ID is minted at boot), contribution off. A row already
- * written keeps whatever it says, so a switch someone turned off stays off.
- */
-export const DEFAULT_SHARING: Sharing = {
-  diagnostics: {
-    enabled: true,
-    viewedAt: null,
-    sentAt: null,
-    installId: null,
-    milestones: [],
-    pending: [],
-    phones: {},
-  },
-  contribution: OFF,
-  ask: { askedAt: null, answeredAt: null, answer: null },
-};
-
 /** The row plus what the window needs to render it honestly. */
 export const sharingViewSchema = sharingSchema.extend({
   /** False hides the contribution switch and refuses to turn it on. */
@@ -198,19 +144,25 @@ export const sharingPreviewSchema = z.strictObject({
 });
 export type SharingPreview = z.infer<typeof sharingPreviewSchema>;
 
-/**
- * What Diagnostics sends, in one sentence: the same words the first-launch
- * notice and the alpha notice use (`docs/sharing.md`).
- */
-export const DIAGNOSTICS_SUMMARY =
-  "Anonymous events - the app opening, your first mate finishing or failing a turn, how far first-time setup has come, and on an iPhone or iPad you pair the app opening, being set up, a message sent and a card answered - with the app version and a random install ID that resets when Diagnostics is turned off and back on.";
+export const INERT_SHARING_VIEW: SharingView = {
+  diagnostics: {
+    enabled: false,
+    viewedAt: null,
+    sentAt: null,
+    installId: null,
+    milestones: [],
+    pending: [],
+    phones: {},
+  },
+  contribution: { enabled: false, viewedAt: null, sentAt: null },
+  ask: { askedAt: null, answeredAt: null, answer: null },
+  termsPublished: false,
+  termsVersion: "unpublished",
+  diagnosticsDestination: null,
+  askPending: false,
+};
 
-/** The first-launch notice's words, under the input. */
-export const DIAGNOSTICS_NOTICE_TEXT =
-  "Infinitary sends anonymous usage events, from this computer and any phone you pair, with a random install ID, reset when you turn them off and on - never what you type. Turn off here or in Settings.";
-
-/** The viewer's empty waiting list, by whether Diagnostics is on. */
-export const DIAGNOSTICS_NOTHING_WAITING = {
-  on: "Nothing waiting: everything recorded has been sent.",
-  off: "Nothing is recorded while Diagnostics is off.",
-} as const;
+export const INERT_SHARING_PREVIEW: SharingPreview = {
+  diagnostics: { pending: [], sent: [] },
+  contribution: { pending: [], pendingCount: 0 },
+};

@@ -248,12 +248,6 @@ export const RULES: readonly Rule[] = [
   },
   {
     class: "reader",
-    why: "the release workflows read the repository variables under their older names too",
-    path: /^\.github\/workflows\//,
-    name: /^FM3000_UMAMI_/,
-  },
-  {
-    class: "reader",
     why: "every task command, Firstmate 3000's among them, is a copy of the same launcher",
     path: /^resources\/axi-bin\/(fm|infinitary)-[a-z]+-axi$/,
   },

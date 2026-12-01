@@ -1219,11 +1219,7 @@ describe("the core, driven with no Electron in the process", () => {
     expect(shell.loginItem()).toBe(before.startAtLogin);
     expect(operationCount()).toBe(count + 3);
     wake = "captain";
-    const sharing = await core.dispatch("inf:settings:sharing:get", []);
     for (const action of [
-      "diagnostics",
-      "contribution",
-      "sharing-ask",
       "purge",
       "panels-switch",
       "recovery",
@@ -1232,7 +1228,6 @@ describe("the core, driven with no Electron in the process", () => {
       "ask-first-merge",
     ])
       expect((await ask(action, {})).text).toContain("stays with the captain");
-    expect(await core.dispatch("inf:settings:sharing:get", [])).toEqual(sharing);
     expect(operationCount()).toBe(count + 3);
     for (const action of ["account-sign-in", "custom-connection", "decision-key", "device-address"])
       expect((await ask(action, {})).text).toBe("button offered");

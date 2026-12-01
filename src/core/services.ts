@@ -115,7 +115,6 @@ import { SessionBinder } from "./session/binding";
 import { BoundsWatcher } from "./session/bounds";
 import { homePersonalSetOver } from "./session/homePersonalSet";
 import type { SessionFactories } from "./session/session";
-import { SharingService } from "./sharing/sharingService";
 import { SqlService } from "./sql/sqlService";
 import { SettledBeforeAct } from "./standby/settled";
 import { readStandIns } from "./standIns";
@@ -136,7 +135,6 @@ import { TaskProtocol } from "./tasks/taskProtocol";
 import { TaskService } from "./tasks/taskService";
 import { TaskTimeline } from "./tasks/taskTimeline";
 import { WorkPresentation } from "./tasks/workPresentation";
-import { createAppTelemetry } from "./telemetry";
 import { DEV_STARTER_SETTING, readStarterSession } from "./update/devStarter";
 import { createInstalledUpdateChecker } from "./update/updateChecker";
 import { usageReportRoutes } from "./usageReport/usageConnection";
@@ -326,25 +324,6 @@ export async function createServices(
   const preferences = new ShellPreferencesService(settings, emit);
   // Boot recovery and the inbox below word their turns in the captain's choice.
   speakChoice(settings.getAppearance().language, options.computerLanguage);
-  // The two switches (roadmap 1.4, docs/sharing.md): the wire is built here
-  // from the build-time ids and handed to the sharing service, the one
-  // caller of it. Diagnostics - the allowlisted events of
-  // src/shared/diagnostics.ts with the anonymous install ID - is on by
-  // default, goes once the person has been told, and stops with the switch.
-  const appTelemetry = createAppTelemetry({ version: host.app.version });
-  const sharing = new SharingService({
-    settings,
-    emit,
-    raw: appTelemetry.client,
-    telemetryConfig: appTelemetry.body,
-    destination: appTelemetry.destination,
-    decisions: {
-      list: (since, limit) => tasks.decisionBacklog(since, limit),
-      count: (since) => tasks.decisionBacklogCount(since),
-    },
-  });
-  // The launch event, and whatever an earlier run left unsent.
-  sharing.start();
   // Safe-mode boot (talk-to-personalize Step 5): before anything a personal
   // panel could reach, decide whether the last two launches survived. Two
   // that did not come up with the captain's own panels off, with the reason
@@ -414,7 +393,7 @@ export async function createServices(
   let taskCostOf: ((record: TaskRecord) => import("@shared/costLimit").TaskCostView) | undefined;
   let readWorkPosture: ((record: TaskRecord) => WorkPosture) | undefined;
   // Every event broadcast passes one seam (eventSeam.ts).
-  const eventSeam = createEventSeam({ tasks, activity, sharing, crewLive, emit });
+  const eventSeam = createEventSeam({ tasks, activity, crewLive, emit });
   const broadcastEvent = eventSeam.broadcastEvent;
   // The task protocol's emitter (P3): every committed TaskService write
   // becomes task_changed / task_event FmEvents through the seam above and
@@ -664,13 +643,6 @@ export async function createServices(
     remoteLogin,
     signIns: deviceSignIns,
   } = homeDevices;
-  // A phone that left the list drops its Diagnostics install ID
-  // (docs/sharing.md, "A phone's events"); an unreadable list drops none.
-  const keepPhones = () => {
-    if (devices.readable()) sharing.keepPhones((deviceId) => devices.holds(deviceId));
-  };
-  keepPhones();
-  devices.subscribe(keepPhones);
   readTaskFacts = (read) =>
     settings.readProjection(() =>
       repos.readProjection(() =>
@@ -1291,7 +1263,6 @@ export async function createServices(
     forges,
     integrations,
     secrets,
-    sharing,
     auth,
     flagship,
     quota,
@@ -1528,7 +1499,6 @@ export async function createServices(
     repos,
     hasConnections: () => integrations.hasConnections() || devices.mayHoldDevices(),
     supervisor,
-    sharing,
     deviceSetup,
     now: ticker.now,
     emit,
@@ -1714,7 +1684,6 @@ export async function createServices(
     notificationsSwitched: () => notifier.switched(),
     runbooks,
     preferences,
-    sharing,
     activity,
     knowledge,
     updateChecker,

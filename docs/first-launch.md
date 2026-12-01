@@ -103,15 +103,6 @@ Once an account was made or the package went in at that address, no later stop t
 Leaving the screen while a step runs cancels the same way.
 Every control is a button or field in tab order; the key line's question puts focus on Cancel, so Enter never says yes to a key unread, and each other question and stop puts it on its first button.
 
-## The Diagnostics notice
-
-A release build (one with a diagnostics destination) also shows, under the input, the disclosure the captain asked for on 2026-09-22: anonymous usage events with a random install ID, reset when Diagnostics is turned off and on, never what the person types - with "Turn off" beside "OK".
-It is independent of the gate - it shows whether or not a model is connected - and it stays until its answer is saved; every event waits for it.
-A refused Turn off or OK keeps the reason and last saved Diagnostics state beside the choices (`docs/sharing.md`).
-The input reserves the notice's full height, and the gate stays above it in a scrolling band, including when refusal feedback needs more room.
-The first-run steps themselves (the gate shown, the first sign-in, the first turn, the first crewmate's start, report and close) are Diagnostics' `ftue_*` events, each sent once per install.
-`docs/sharing.md` is its home.
-
 ## The welcome
 
 The approved immediate-welcome specification (FI3-314, 2026-09-30) replaces the earlier live-authorship decision: the host presents fixed copy as a first-mate-owned informational note, without a model request.

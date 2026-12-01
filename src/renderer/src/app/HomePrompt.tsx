@@ -23,7 +23,6 @@ import { thisDesktop } from "../design/core/desktop";
 import { useInstalledKeymap } from "../design/core/installedKeys";
 import { ComposerNotice } from "./ComposerNotice";
 import { mainInputHeld, recordingIntoMain } from "./composer";
-import { DiagnosticsNotice } from "./DiagnosticsNotice";
 import { focusTakenElsewhere } from "./focusRecovery";
 import { useCommandKeys } from "./keyHints";
 import { LastTurn, useCardUp } from "./LastTurn";
@@ -354,7 +353,6 @@ export const HomePrompt = memo(function HomePrompt() {
       >
         <ComposerNotice width={PROMPT_WIDTH} />
         <VoiceNotice width={PROMPT_WIDTH} />
-        <DiagnosticsNotice width={PROMPT_WIDTH} />
         <WorkSetupNotice width={PROMPT_WIDTH} />
       </div>
     </div>

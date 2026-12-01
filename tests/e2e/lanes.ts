@@ -239,7 +239,6 @@ export const APPLICATION_SUITES = [
   "run-work-ssh.spec.ts",
   "run-work-tasks.spec.ts",
   "settle-effects.spec.ts",
-  "sharing.spec.ts",
   "spawn-model.spec.ts",
   "task-followup.spec.ts",
   "task-pictures.spec.ts",

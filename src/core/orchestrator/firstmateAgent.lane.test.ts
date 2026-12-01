@@ -2,7 +2,6 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Card } from "@shared/cards";
 import type { Slot } from "@shared/quota";
-import { DEFAULT_SHARING } from "@shared/sharing";
 import { describe, expect, it, vi } from "vitest";
 import { freshDatabase as openInMemoryDatabase } from "../../../tests/helpers/database";
 import { fakeBinding, fakeSessionFactory } from "../../../tests/helpers/fakeSession";
@@ -745,7 +744,6 @@ describe("FirstmateAgent", () => {
       agent.bindAppDispatch(async (channel, args, actor) => {
         calls.push([channel, args, actor]);
         const values: Record<string, unknown> = {
-          "inf:settings:sharing:get": DEFAULT_SHARING,
           "inf:voice:status": { modelReady: false, firstUse: true },
           "inf:presence:get": { startAtLogin: false, showInDock: true },
           "inf:shell:preferences": { panels: { enabled: true } },
