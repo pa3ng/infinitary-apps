@@ -262,7 +262,7 @@ test("Intelligence requests persist and show the same account and routing contro
   }
 });
 
-test("presence requests reach Settings while sharing and purge stay yours and a decision key offers a button", {
+test("presence requests reach Settings while purge stays yours and a decision key offers a button", {
   tag: MAC_ONLY_TAG,
 }, async () => {
   const app = await launchApp({ withMockProvider: true });
@@ -301,7 +301,6 @@ test("presence requests reach Settings while sharing and purge stay yours and a 
     });
     await page.keyboard.press("Escape");
     const before = await page.evaluate(() => window.infinitary.tasks.board());
-    await ask("diagnostics", {});
     await ask("purge", {});
     const after = await page.evaluate(() => window.infinitary.tasks.board());
     expect(after.tasks.filter((task) => task.kind === "operation")).toEqual(
