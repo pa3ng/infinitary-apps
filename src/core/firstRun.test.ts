@@ -253,10 +253,10 @@ describe("immediate welcome", () => {
     const f = setup();
     f.service().view();
     f.service().noteCaptainTurn();
-    const stamped = f.settings.getFirstRun().firstTurnAt;
-    expect(stamped).toBe(1000);
+    expect(f.settings.getFirstRun().firstTurnAt).toBe(1000);
+    f.tick();
     f.service().noteCaptainTurn();
-    expect(f.settings.getFirstRun().firstTurnAt).toBe(stamped);
+    expect(f.settings.getFirstRun().firstTurnAt).toBe(1000);
     f.close();
   });
 
