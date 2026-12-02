@@ -52,12 +52,10 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | crew | équipage | |
 | crewmate | équipier | Masculine; shorter than "membre d’équipage" and natural for one member of a crew. |
 | custom API | API personnalisée | Feminine: "une API personnalisée". |
-| decision record | fiche de décision | What Contribution sends, as "fiche" already names a record; "anonymisées" for redacted. |
 | default (a card question's option a skip sends) | par défaut | The option a skipped card question sends: "2 par défaut". |
 | delivery | livraison | The record label "Livraison". |
 | demo / recording | démo / enregistrement | Never "vidéo" or "clip". |
 | Devices | Appareils | |
-| Diagnostics (Sharing) | Diagnostics | The Sharing switch's name, kept as one word inside sentences. |
 | direction (a standing instruction in Knowledge) | consigne | Feminine; a standing instruction, never "direction". |
 | discard | abandonner | "Abandonnée", "Abandon impossible". |
 | Done / Got it (a note's button) | Terminé / Compris | |

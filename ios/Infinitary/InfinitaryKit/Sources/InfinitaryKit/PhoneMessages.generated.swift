@@ -4501,31 +4501,6 @@ public enum PhoneMessages {
     public static func `settingsSecretsUnlockToUse`() -> String { PhoneWords.format("settingsSecretsUnlockToUse", []) }
     public static func `settingsSecretsWaitForChange`() -> String { PhoneWords.format("settingsSecretsWaitForChange", []) }
     public static func `settingsSecretsWaitForSaving`() -> String { PhoneWords.format("settingsSecretsWaitForSaving", []) }
-    public static func `settingsSharingAskBody`() -> String { PhoneWords.format("settingsSharingAskBody", []) }
-    public static func `settingsSharingAskContribute`() -> String { PhoneWords.format("settingsSharingAskContribute", []) }
-    public static func `settingsSharingAskNotNow`() -> String { PhoneWords.format("settingsSharingAskNotNow", []) }
-    public static func `settingsSharingAskTitle`() -> String { PhoneWords.format("settingsSharingAskTitle", []) }
-    public static func `settingsSharingCatalog`() -> String { PhoneWords.format("settingsSharingCatalog", []) }
-    public static func `settingsSharingCatalogNote`() -> String { PhoneWords.format("settingsSharingCatalogNote", []) }
-    public static func `settingsSharingContribution`() -> String { PhoneWords.format("settingsSharingContribution", []) }
-    public static func `settingsSharingContributionDescription`() -> String { PhoneWords.format("settingsSharingContributionDescription", []) }
-    public static func `settingsSharingDiagnostics`() -> String { PhoneWords.format("settingsSharingDiagnostics", []) }
-    public static func `settingsSharingDiagnosticsNowhere`(`summary`: String) -> String { PhoneWords.format("settingsSharingDiagnosticsNowhere", [`summary`]) }
-    public static func `settingsSharingDiagnosticsSent`(`destination`: String, `summary`: String) -> String { PhoneWords.format("settingsSharingDiagnosticsSent", [`destination`, `summary`]) }
-    public static func `settingsSharingDiagnosticsSentTitle`() -> String { PhoneWords.format("settingsSharingDiagnosticsSentTitle", []) }
-    public static func `settingsSharingDiagnosticsWaiting`() -> String { PhoneWords.format("settingsSharingDiagnosticsWaiting", []) }
-    public static func `settingsSharingHeading`() -> String { PhoneWords.format("settingsSharingHeading", []) }
-    public static func `settingsSharingInstallId`() -> String { PhoneWords.format("settingsSharingInstallId", []) }
-    public static func `settingsSharingInstallIdNote`(`place`: String) -> String { PhoneWords.format("settingsSharingInstallIdNote", [`place`]) }
-    public static func `settingsSharingNoInstallId`() -> String { PhoneWords.format("settingsSharingNoInstallId", []) }
-    public static func `settingsSharingNoRecords`() -> String { PhoneWords.format("settingsSharingNoRecords", []) }
-    public static func `settingsSharingPrivacyPolicy`() -> String { PhoneWords.format("settingsSharingPrivacyPolicy", []) }
-    public static func `settingsSharingReading`() -> String { PhoneWords.format("settingsSharingReading", []) }
-    public static func `settingsSharingRecordsWaiting`() -> String { PhoneWords.format("settingsSharingRecordsWaiting", []) }
-    public static func `settingsSharingRecordsWaitingNewest`(`shown`: String, `total`: String) -> String { PhoneWords.format("settingsSharingRecordsWaitingNewest", [`shown`, `total`]) }
-    public static func `settingsSharingTerms`() -> String { PhoneWords.format("settingsSharingTerms", []) }
-    public static func `settingsSharingUpdateCheck`() -> String { PhoneWords.format("settingsSharingUpdateCheck", []) }
-    public static func `settingsSharingWhatWouldLeave`(`place`: String) -> String { PhoneWords.format("settingsSharingWhatWouldLeave", [`place`]) }
     public static func `settingsSoundAmbientMusic`() -> String { PhoneWords.format("settingsSoundAmbientMusic", []) }
     public static func `settingsSoundAmbientMusicDescription`() -> String { PhoneWords.format("settingsSoundAmbientMusicDescription", []) }
     public static func `settingsSoundHeading`() -> String { PhoneWords.format("settingsSoundHeading", []) }
@@ -4974,10 +4949,6 @@ public enum PhoneMessages {
     public static func `shellConversationYesterday`() -> String { PhoneWords.format("shellConversationYesterday", []) }
     public static func `shellConversationYouChose`(`label`: String) -> String { PhoneWords.format("shellConversationYouChose", [`label`]) }
     public static func `shellConversationYouReplied`(`words`: String) -> String { PhoneWords.format("shellConversationYouReplied", [`words`]) }
-    public static func `shellDiagnosticsOk`() -> String { PhoneWords.format("shellDiagnosticsOk", []) }
-    public static func `shellDiagnosticsRetry`() -> String { PhoneWords.format("shellDiagnosticsRetry", []) }
-    public static func `shellDiagnosticsSaving`() -> String { PhoneWords.format("shellDiagnosticsSaving", []) }
-    public static func `shellDiagnosticsTurnOff`() -> String { PhoneWords.format("shellDiagnosticsTurnOff", []) }
     public static func `shellGateBack`() -> String { PhoneWords.format("shellGateBack", []) }
     public static func `shellGateChoiceAnother`() -> String { PhoneWords.format("shellGateChoiceAnother", []) }
     public static func `shellGateChoiceAnotherSub`() -> String { PhoneWords.format("shellGateChoiceAnotherSub", []) }
@@ -9851,31 +9822,6 @@ extension PhoneWords {
         "settingsSecretsUnlockToUse": [],
         "settingsSecretsWaitForChange": [],
         "settingsSecretsWaitForSaving": [],
-        "settingsSharingAskBody": [],
-        "settingsSharingAskContribute": [],
-        "settingsSharingAskNotNow": [],
-        "settingsSharingAskTitle": [],
-        "settingsSharingCatalog": [],
-        "settingsSharingCatalogNote": [],
-        "settingsSharingContribution": [],
-        "settingsSharingContributionDescription": [],
-        "settingsSharingDiagnostics": [],
-        "settingsSharingDiagnosticsNowhere": ["summary"],
-        "settingsSharingDiagnosticsSent": ["destination", "summary"],
-        "settingsSharingDiagnosticsSentTitle": [],
-        "settingsSharingDiagnosticsWaiting": [],
-        "settingsSharingHeading": [],
-        "settingsSharingInstallId": [],
-        "settingsSharingInstallIdNote": ["place"],
-        "settingsSharingNoInstallId": [],
-        "settingsSharingNoRecords": [],
-        "settingsSharingPrivacyPolicy": [],
-        "settingsSharingReading": [],
-        "settingsSharingRecordsWaiting": [],
-        "settingsSharingRecordsWaitingNewest": ["shown", "total"],
-        "settingsSharingTerms": [],
-        "settingsSharingUpdateCheck": [],
-        "settingsSharingWhatWouldLeave": ["place"],
         "settingsSoundAmbientMusic": [],
         "settingsSoundAmbientMusicDescription": [],
         "settingsSoundHeading": [],
@@ -10324,10 +10270,6 @@ extension PhoneWords {
         "shellConversationYesterday": [],
         "shellConversationYouChose": ["label"],
         "shellConversationYouReplied": ["words"],
-        "shellDiagnosticsOk": [],
-        "shellDiagnosticsRetry": [],
-        "shellDiagnosticsSaving": [],
-        "shellDiagnosticsTurnOff": [],
         "shellGateBack": [],
         "shellGateChoiceAnother": [],
         "shellGateChoiceAnotherSub": [],

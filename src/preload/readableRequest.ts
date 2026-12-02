@@ -174,18 +174,6 @@ export const REQUEST_COPY = {
     fallback: "Could not change your panels. Please try again.",
     prefix: "Could not change your panels: ",
   },
-  "inf:settings:sharing:set": {
-    fallback: "Could not change sharing. Please try again.",
-    prefix: "Could not change sharing: ",
-  },
-  "inf:settings:sharing:viewed": {
-    fallback: "Could not save your answer. Please try again.",
-    prefix: "Could not save your answer: ",
-  },
-  "inf:settings:sharing:ask": {
-    fallback: "Could not save your answer. Please try again.",
-    prefix: "Could not save your answer: ",
-  },
   "inf:accounts:list": {
     fallback: "Could not read your accounts. Please try again.",
     prefix: "Could not read your accounts: ",

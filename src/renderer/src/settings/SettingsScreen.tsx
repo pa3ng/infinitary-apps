@@ -11,7 +11,6 @@ import type { SettingsSectionContribution } from "../plugins/contributions";
 import { FrameMount } from "../plugins/frames/FrameMount";
 import { orderSettingsSections, pluginHost, useContributions } from "../plugins/host";
 import { HomeUpdateRow } from "./HomeUpdateRow";
-import { SharingAsk } from "./SharingSection";
 import "./settingsScreen.css";
 import { SETTINGS_TOP_PAD_PX } from "./settingRows";
 
@@ -159,7 +158,6 @@ export function SettingsScreen() {
       }}
     >
       <div data-settings-column style={settingsColumnStyle()}>
-        <SharingAsk />
         <div style={{ display: "flex", alignItems: "flex-start", gap: TAB_GAP_PX }}>
           <div
             ref={tabList}

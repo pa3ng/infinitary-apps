@@ -79,7 +79,6 @@ import type { ModelSlots } from "./routing/modelSlots";
 import type { Runbooks } from "./runbooks/runbooks";
 import type { SecretBrings } from "./secrets/bring";
 import type { SecretsSettings } from "./secrets/settings";
-import type { SharingService } from "./sharing/sharingService";
 import type { SomeoneHere } from "./someoneHere";
 import type { SqlService } from "./sql/sqlService";
 import type { SettledBeforeAct } from "./standby/settled";
@@ -408,8 +407,6 @@ export type CoreServices = {
   notificationsSwitched?: () => void;
   /** The one writer of the captain's presentation preferences; pushes every write. */
   preferences: ShellPreferencesService;
-  /** The two switches (roadmap 1.4): the one writer of `sharing` and the gate on what leaves for us. */
-  sharing: SharingService;
   activity: ActivityStore;
   /** Knowledge (docs/knowledge.md); present in every home, absent only in a helper or test. */
   knowledge?: KnowledgeService;

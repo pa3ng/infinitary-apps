@@ -4,7 +4,6 @@ import type { AppFollowResult } from "@shared/appFollow";
 import { isAlphaVersion, isNewerVersion, isStableVersion } from "@shared/semver";
 import type { UpdateChannel, UpdateInstallResult, UpdateStatus } from "@shared/update";
 import { UPDATE_LATER, UPDATE_NOTICES, UPDATE_PROBLEMS } from "@shared/updateWords";
-import type { ActiveMark, ActiveMarks } from "./activeMark";
 import type { MacInstallation } from "./macInstallation";
 import { readUpdateMarker, resolveUpdateChannel, UPDATE_CHANNEL_MARKER } from "./updateChannels";
 import type { UpdateChecker } from "./updateChecker";
@@ -18,12 +17,8 @@ export class MacUpdateProblem extends Error {}
 export class MacUpdateReadyProblem extends MacUpdateProblem {}
 export type MacUpdateDriver = {
   installation: MacInstallation;
-  /**
-   * Reads the channel's feed. A `mark` rides that read alone, never a
-   * download, and the driver calls its `answered` once the feed was read
-   * (`src/core/update/activeMark.ts`).
-   */
-  check: (channel: UpdateChannel, mark?: ActiveMark) => Promise<MacUpdateOffer | null>;
+  /** Reads the channel's feed. */
+  check: (channel: UpdateChannel) => Promise<MacUpdateOffer | null>;
   /**
    * Reads one exact version's own published manifest, whatever channel
    * offers it (docs/view.md, "Following the home's version"): its offer
@@ -79,8 +74,6 @@ export function createMacUpdateChecker(options: {
   now?: () => number;
   /** Saves the crew's work before the copy is replaced (`createUpdateSaving`). */
   saving?: UpdateSaving;
-  /** The daily and monthly mark an installed copy's feed read carries; absent, none. */
-  activeMarks?: ActiveMarks;
 }): UpdateChecker {
   const now = options.now ?? Date.now;
   const saving = options.saving ?? createUpdateSaving(undefined);
@@ -178,8 +171,7 @@ export function createMacUpdateChecker(options: {
       phase = "checking";
       try {
         persist();
-        const mark = options.activeMarks?.next() ?? undefined;
-        const next = await options.driver.check(wanted, mark);
+        const next = await options.driver.check(wanted);
         if (reading !== generation) return status();
         if (
           next &&

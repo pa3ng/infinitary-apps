@@ -134,7 +134,7 @@ A relay without the withdraw request answers 404, which is one log line; card pu
 The phone's `PhoneAppDelegate` takes the silent push, opens it with the key it holds (`PhonePush.withdrawal`) and removes the delivered notifications whose card and push the withdrawal names (`PhonePushSeal.shown`, `PhonePushes.withdrawArrived`); the notification part never sees it, since it shows nothing.
 Apple does not promise to deliver a silent push, and delivers none to an app the person swiped away, so removal is best effort; the phone also removes notifications for cards no longer on the stage or already seen once it reaches its computer (`docs/ios.md`, "Card pushes").
 
-[Infinitary’s privacy policy](https://getinfinitary.com/privacy) describes what the relay receives; `docs/sharing.md` explains the app’s controls.
+[Infinitary’s privacy policy](https://getinfinitary.com/privacy) describes what the relay receives; `docs/sharing.md` lists every author host the app reaches.
 
 A development or end-to-end run may post to a stand-in instead with `INFINITARY_PUSH_RELAY_URL` (`src/core/standIns.ts`); a packaged app reads no stand-in.
 

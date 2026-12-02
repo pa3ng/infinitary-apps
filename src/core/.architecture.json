@@ -325,12 +325,6 @@
       "group": "The app's upkeep"
     },
     {
-      "name": "sharing",
-      "path": "src/core/sharing",
-      "about": "Diagnostics and contribution: what leaves the computer",
-      "group": "The app's upkeep"
-    },
-    {
       "name": "usageReport",
       "path": "src/core/usageReport",
       "about": "Infinitary's own usage report, one format per destination",
@@ -1238,11 +1232,6 @@
       "why": "reads which Claude Code plugins are on"
     },
     {
-      "from": "sharing",
-      "to": "observe",
-      "why": "redacts what it sends"
-    },
-    {
       "from": "sql",
       "to": "storage",
       "why": "registers the record's views"
@@ -1503,11 +1492,6 @@
       "why": "reads providers and work requests"
     },
     {
-      "from": "sharing",
-      "to": "shared",
-      "why": "reads the diagnostic events and data terms"
-    },
-    {
       "from": "sql",
       "to": "shared",
       "why": "reads the published views and limits"
@@ -1526,11 +1510,6 @@
       "from": "update",
       "to": "shared",
       "why": "reads update words and channels"
-    },
-    {
-      "from": "update",
-      "to": "orchestrator",
-      "why": "reads the Pacific day for the active mark"
     },
     {
       "from": "update",

@@ -460,10 +460,6 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "the set travels in one frame; a skill past it stays out whole and the home's log names it",
     ),
   },
-  "src/core/sharing/sharingService.ts": {
-    DIAGNOSTICS_PENDING_CAP: physical("none yet: a new event past it is silently dropped"),
-    CONTRIBUTION_PREVIEW_LIMIT: physical("the viewer shows 20 in full and counts the rest"),
-  },
   "src/core/storage/inboxStore.ts": {
     INBOX_BACKOFF_CEILING_MS: record("retried every 15 minutes, forever, until the provider answers"),
     // The captain's "after the third identical failure" (INF-3714, direction A).

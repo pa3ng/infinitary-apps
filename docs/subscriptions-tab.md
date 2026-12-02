@@ -21,7 +21,7 @@ Older polls cannot overwrite a save or its recovery; feedback remains until the 
 General switches and the model board are disabled during their writes.
 A refused decision-key save stops the dependent model-selection write, and the write-only key draft still clears at submission.
 
-The look (size, theme, wash, crew model names and the usage unit), Your panels, the first mate model, the sharing switches and the one-time ask, and account edits (prefer, rename, pause or resume, disconnect) use that boundary and a writer of their own too.
+The look (size, theme, wash, crew model names and the usage unit), Your panels, the first mate model, and account edits (prefer, rename, pause or resume, disconnect) use that boundary and a writer of their own too.
 A value the core pushes is saved state as well (`SettingSave.apply`), and like a poll it never replaces a save or its recovery.
 The look's writer lives in the shell store, because the usage-unit command writes it from anywhere.
 Its controls show a choice at once, each write sends the whole saved look with only that choice changed, and the window takes the saved look again once every write is answered; a refusal is told beside the control that made it, the usage unit's in Usage.
@@ -30,7 +30,7 @@ An account's refused edit is told under its row while the list shows what is sav
 
 `settings/settingSave.test.ts` covers receipt, partial-write recovery, failed recovery, ordering, stale polls and pushes; `app/appearance.test.ts` covers the look's writer.
 `tests/e2e/settings-save-recovery.spec.ts` drives the notification, presence, routing, slot, decision and appearance controls through rejected Electron requests, retries real writes and checks their saved state after reopening Settings.
-`tests/browser/settings-save-recovery.test.tsx` does the same for the panels, sharing, Firstmate model and account controls, against the core's answers written in the test.
+`tests/browser/settings-save-recovery.test.tsx` does the same for the panels, Firstmate model and account controls, against the core's answers written in the test.
 The login-item interface is boxed because login items are shared OS state; all other data is disposable.
 
 ## Notes

@@ -1,11 +1,12 @@
 import type { AttachmentRef } from "@shared/attachments";
-import { type CutOff, isAuthFailureMessage } from "@shared/authFailure";
-import type { TurnFailureReason } from "@shared/diagnostics";
-import { isRunawayProviderError } from "@shared/plainProblem";
+import type { CutOff } from "@shared/authFailure";
 import type { KnowledgeOrigin } from "../knowledge/origin";
 import type { TurnOrigin } from "./askCapture";
 import type { ReplyFacts } from "./replyLine";
 import type { TagSuggestionFacts } from "./tagSuggestionNote";
+
+/** Who a turn answered: the person, or the app's own operations. */
+export type TurnTrigger = "captain" | "operation";
 
 /**
  * The running turn, field by field: what it read, did and met. One record
@@ -23,8 +24,6 @@ export type FirstmateTurn = {
   contextOverflow: boolean;
   /** The running turn's failure text, for the ask it files. */
   error?: string;
-  /** The coarse kind of this turn's first failure, for Diagnostics; never its text. */
-  failureKind?: TurnFailureReason;
   /**
    * Origin and create-gate for the in-flight turn, stamped from the wake
    * (never from model prose). Default is fail-closed for creates.
@@ -69,7 +68,6 @@ export function beginTurn(turn: FirstmateTurn, asked: readonly string[], typed: 
     failed: false,
     contextOverflow: false,
     error: undefined,
-    failureKind: undefined,
     closingText: undefined,
     delivered: false,
     replyFacts: {},
@@ -90,7 +88,6 @@ export type TurnEnd =
   | {
       kind: "broke" | "failed";
       failure: {
-        reason: TurnFailureReason;
         error: string | undefined;
         cutOff: CutOff | undefined;
         pausing: boolean;
@@ -107,30 +104,12 @@ export function endedTurn(
   return {
     kind: threw ? "broke" : "failed",
     failure: {
-      reason: turn.failureKind ?? turnFailureReason(turn.error, turn.failed),
       error: turn.error,
       cutOff: turn.cutOff,
       pausing: turn.cutOff !== undefined && turn.pausing,
       recoverContext: turn.contextOverflow && !recoveryAttempted && !threw,
     },
   };
-}
-
-/**
- * The coarse kind of a failed turn, for Diagnostics: a refused sign-in,
- * the provider's time limit, a provider-failed turn, or anything else that
- * threw. Only the kind leaves; the message never does.
- */
-export function turnFailureReason(
-  error: string | undefined,
-  providerFailed: boolean,
-): TurnFailureReason {
-  // Classified from the raw message: the model-labelled one moves a status
-  // code out of the position the auth classifier reads.
-  const message = error ?? "";
-  if (isAuthFailureMessage(message) || message.includes("No signed-in model")) return "sign_in";
-  if (isRunawayProviderError(message)) return "time_limit";
-  return providerFailed ? "provider" : "error";
 }
 
 export type AcceptedSteer = {

@@ -1,13 +1,7 @@
 import { FIRST_CREWMATE_ANSWER, FIRST_CREWMATE_TITLE } from "@shared/firstCrewmateNote";
 import { WELCOME_ANSWER, WELCOME_NOTE, WELCOME_TITLE } from "@shared/welcome";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import {
-  crewFacts,
-  FirstRunService,
-  type FirstRunStep,
-  hasPriorActivity,
-  presentFirstCrewmateNote,
-} from "./firstRun";
+import { crewFacts, FirstRunService, hasPriorActivity, presentFirstCrewmateNote } from "./firstRun";
 import { CardService } from "./orchestrator/cardService";
 import { CardStore } from "./storage/cardStore";
 import { openInMemoryDatabase } from "./storage/db";
@@ -26,7 +20,6 @@ function setup(initialOpen = true) {
   let usable = !open;
   let activity = false;
   let clock = 1000;
-  const steps: FirstRunStep[] = [];
   const published: string[][] = [];
   /** Each gate close the service said, with the welcome's state at that moment. */
   const closed: (string | undefined)[] = [];
@@ -61,7 +54,6 @@ function setup(initialOpen = true) {
       },
       createFirstCrewmateNote: (record, welcomeCardId) =>
         presentFirstCrewmateNote(cards)(record, welcomeCardId),
-      onStep: (step) => steps.push(step),
       onGateClosed: () => closed.push(settings.getFirstRun().welcomeState),
       now: () => clock,
     });
@@ -78,7 +70,6 @@ function setup(initialOpen = true) {
     settings,
     tasks,
     cardStore,
-    steps,
     published,
     closed,
     service: () => service,
@@ -258,25 +249,15 @@ describe("immediate welcome", () => {
     used.close();
   });
 
-  it("keeps the existing diagnostic beats independent and the first-turn stamp once-only", () => {
+  it("stamps the first turn once and never overwrites it", () => {
     const f = setup();
     f.service().view();
-    f.service().view();
-    expect(f.steps).toEqual(["gate_shown"]);
-    f.ready();
-    f.service().view();
     f.service().noteCaptainTurn();
+    expect(f.settings.getFirstRun().firstTurnAt).toBe(1000);
+    f.tick();
     f.service().noteCaptainTurn();
-    f.reopen();
-    f.service().view();
-    f.ready();
-    f.service().view();
-    expect(f.steps).toEqual(["gate_shown", "signed_in", "first_turn", "gate_shown"]);
+    expect(f.settings.getFirstRun().firstTurnAt).toBe(1000);
     f.close();
-    const configured = setup(false);
-    configured.service().view();
-    expect(configured.steps).toEqual([]);
-    configured.close();
   });
 
   it("a pause-closed gate cannot qualify; serving recovery can, without inference", () => {

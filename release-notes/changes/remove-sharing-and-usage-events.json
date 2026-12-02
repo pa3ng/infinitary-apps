@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "remove-sharing-and-usage-events",
+      "kind": "removal",
+      "title": "Infinitary no longer sends usage events",
+      "body": "Settings → General no longer has a Sharing section, and the first screen no longer shows a notice about anonymous usage events. Infinitary sends no usage events and no daily count about this computer. Update checks and phone notifications work as before.",
+      "area": "settings",
+      "noPicture": "This removes a Settings section and a first-launch notice; nothing new appears on screen.",
+      "noDocsSite": "The docs site is the app author's own website and is not part of this change.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

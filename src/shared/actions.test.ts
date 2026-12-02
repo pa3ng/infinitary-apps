@@ -461,14 +461,6 @@ describe("action permissions and channel parity", () => {
       "kind=uncatalogued",
     ]);
   });
-  it("rejects an uncatalogued sharing choice on the existing selector channel", () => {
-    const selector = invokeContract["inf:settings:sharing:set"].request.def.items[0];
-    const request = z.tuple([z.enum([...selector.options, "uncatalogued"]), z.boolean()]);
-    const claimed = ACTION_NAMES.filter(
-      (name) => ACTIONS[name].change === "inf:settings:sharing:set",
-    ).flatMap((name) => ACTIONS[name].fields ?? []);
-    expect(uncoveredSettings(settingFields(request), claimed)).toEqual(["uncatalogued"]);
-  });
   // INF-751, on the captain's ask to fix the rigidness: his choice relayed in
   // a crewmate's report, or his message sent while a turn runs, reaches the
   // first mate at a wake his own words did not begin, and still applies.

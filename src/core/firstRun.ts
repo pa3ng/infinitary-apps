@@ -40,7 +40,6 @@ export type FirstRunOptions = {
    * transaction, then publish; put away the welcome first when it is open.
    */
   createFirstCrewmateNote: (record: (cardId: string) => void, welcomeCardId?: string) => void;
-  onStep?: (step: FirstRunStep) => void;
   /**
    * A read found the gate closed where the last one found it open, or at a
    * launch's first read: said after this read's welcome is committed, so a
@@ -50,8 +49,6 @@ export type FirstRunOptions = {
   onGateClosed?: () => void;
   now?: () => number;
 };
-
-export type FirstRunStep = "gate_shown" | "signed_in" | "first_turn";
 
 /**
  * Prior use a new profile has not had (docs/first-launch.md): a task, an ask,
@@ -141,10 +138,6 @@ export class FirstRunService {
     const open = this.options.gateOpen();
     const was = this.lastOpen;
     this.lastOpen = open;
-    if (open && was !== true) this.options.onStep?.("gate_shown");
-    if (was === true && !open && this.options.settings.getFirstRun().welcomedAt === null) {
-      this.options.onStep?.("signed_in");
-    }
     try {
       let record = this.options.settings.getFirstRun();
       if (
@@ -238,7 +231,6 @@ export class FirstRunService {
         ? { welcomeState: "skipped" as const }
         : {}),
     });
-    this.options.onStep?.("first_turn");
   }
 
   /**

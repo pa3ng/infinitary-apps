@@ -84,7 +84,7 @@ Infinitary for iPhone and iPad is in private TestFlight; the [downloads page](ht
 
 ## What leaves your computer
 
-Your work goes to the model provider you chose, and to GitHub or GitLab for a project that lives there. Nothing you write comes to us. An installed build sends anonymous usage events, such as the app opening or first-time setup advancing, with a random install ID. It tells you on first launch, and Settings → General → Sharing turns it off. Whatever that switch says, an installed build's first update check of each day and month also says it is the first, with no ID, so we can count the computers using Infinitary. A build you make from this source sends nothing. The [privacy policy](https://getinfinitary.com/privacy/) and the docs page [What leaves your computer](https://docs.getinfinitary.com/what-leaves-your-computer/) have the rest.
+Your work goes to the model provider you chose, and to GitHub or GitLab for a project that lives there. Nothing you write comes to us. This build sends no usage events. An installed copy's update check reads the download server's release feed, which carries no ID, and a build you make from this source never makes that read. The [privacy policy](https://getinfinitary.com/privacy/) and the docs page [What leaves your computer](https://docs.getinfinitary.com/what-leaves-your-computer/) have the rest.
 
 ## Docs and community
 

@@ -93,11 +93,10 @@ const PUSHES: Record<Exclude<CorePushChannel, "inf:event">, ReadApi["onPush"]> =
   // the pushed value as its own (talk-to-personalize Step 1).
   "inf:shell:preferences": (_channel, listener) =>
     window.infinitary.settings.onPreferences(listener),
-  // The two switches (roadmap 1.4): no read names this; the Settings
-  // section subscribes directly.
   "inf:settings:dictation": (_channel, listener) =>
     window.infinitary.settings.onDictation(listener),
-  "inf:sharing": (_channel, listener) => window.infinitary.settings.onSharing(listener),
+  // Sharing is gone and the core never pushes this; the contract still names it.
+  "inf:sharing": () => () => {},
   // The release notes the app showed: no read names it; the shell store subscribes directly.
   "inf:release-notes": (_channel, listener) => window.infinitary.releaseNotes.onChange(listener),
   // The sign-ins where projects live (git integration PR 1.2): the Projects
